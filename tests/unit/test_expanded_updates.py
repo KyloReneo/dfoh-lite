@@ -4,6 +4,7 @@ import gzip
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import duckdb
 import pyarrow as pa
 import pytest
 from typer.testing import CliRunner
@@ -245,3 +246,121 @@ def test_no_partial_success_on_link_failure(prepared, monkeypatch):
     monkeypatch.setattr(expansion.os, "link", original)
     assert expansion.expand_updates(child, parent)["status"] == "COMPLETE"
     assert calls == []
+
+
+def test_exact_duplicate_multiplicity_and_missing_duplicate(prepared):
+    import pyarrow.parquet as pq
+
+    from dfoh.preprocessing.schemas import iter_rows, write_rows
+
+    parent, _, _ = prepared
+    paths, identity = expansion._parent(parent)
+    before = hashes(parent.paths.interim / "2024-04-15")
+    sources = expansion._source_identities(parent)
+    result = expansion._validate_rows(paths, parent, sources)
+    assert result["repeated_observation_rows"] == 2
+    assert result["edge_occurrences"] == 12
+    # Separate synthetic edge copy: removing one identical occurrence must fail.
+    bad = parent.paths.raw.parent / "missing-edge.parquet"
+    rows = list(iter_rows(paths["observed_edges"]))
+    write_rows(bad, rows[1:], EDGES)
+    assert pq.read_table(bad).num_rows == 11
+    with pytest.raises(PipelineError, match="multiplicity"):
+        expansion._validate_rows(paths | {"observed_edges": bad}, parent, sources)
+    assert all(Path(path).read_bytes() == value for path, value in before.items())
+    assert expansion._parent(parent)[1] == identity
+    assert not list((parent.paths.raw.parent / "tmp").glob("dfoh-update-validation-*"))
+
+
+def test_validation_connection_settings_and_unique_cleanup(config, monkeypatch):
+    monkeypatch.setenv("DFOH_UPDATE_VALIDATION_MEMORY_LIMIT", "64MB")
+    telemetry = {}
+    with expansion._validation_connection(config, telemetry=telemetry) as connection:
+        settings = connection.execute("SELECT current_setting('memory_limit'), current_setting('threads'), "
+                                      "current_setting('max_temp_directory_size'), "
+                                      "current_setting('temp_directory')").fetchone()
+        assert settings[0] == "61.0 MiB"
+        assert settings[1] == 1
+        assert settings[2] == "3.7 GiB"
+        first = Path(settings[3])
+        assert first.parent == config.paths.raw.parent / "tmp"
+        assert first.is_dir()
+    assert not first.exists()
+    with expansion._validation_connection(config) as connection:
+        second = Path(connection.execute("SELECT current_setting('temp_directory')").fetchone()[0])
+        assert second != first
+    assert not second.exists()
+
+
+def test_validation_forced_spill_exact_multiset(config):
+    telemetry = {}
+    with expansion._validation_connection(config, memory_limit="32MB", telemetry=telemetry) as connection:
+        # External sort must exceed its memory budget; duplicated values remain duplicated.
+        connection.execute("CREATE TABLE sorted AS SELECT i//2 k, repeat(md5(i::VARCHAR),4) payload "
+                           "FROM range(400000) t(i) ORDER BY payload")
+        usage = connection.execute("SELECT coalesce(sum(size),0) FROM duckdb_temporary_files()").fetchone()[0]
+        assert usage > 0
+        mismatch = connection.execute("SELECT count(*) FROM ("
+            "(SELECT k FROM sorted EXCEPT ALL SELECT i//2 k FROM range(400000) t(i)) UNION ALL "
+            "(SELECT i//2 k FROM range(400000) t(i) EXCEPT ALL SELECT k FROM sorted))").fetchone()[0]
+        assert mismatch == 0
+        telemetry["peak_spill_bytes"] = max(telemetry["peak_spill_bytes"], usage)
+    assert telemetry["peak_spill_bytes"] > 0
+    assert not Path(telemetry["spill_directory"]).exists()
+
+
+def test_validation_resource_failure_cleanup(config):
+    telemetry = {}
+    with pytest.raises(PipelineError, match="memory_limit=1MB.*spill_limit=4GB"):
+        with expansion._validation_connection(config, memory_limit="1MB", telemetry=telemetry) as connection:
+            connection.execute("SELECT count(*) FROM (SELECT i, repeat(md5(i::VARCHAR),4) p "
+                               "FROM range(100000) t(i) ORDER BY p)").fetchone()
+    assert not Path(telemetry["spill_directory"]).exists()
+
+
+def test_validation_controlled_failure_closes_before_cleanup(config):
+    telemetry = {}
+    with pytest.raises(RuntimeError, match="injected"):
+        with expansion._validation_connection(config, telemetry=telemetry) as connection:
+            connection.execute("CREATE TABLE sample AS SELECT 1")
+            raise RuntimeError("injected")
+    assert not Path(telemetry["spill_directory"]).exists()
+    with pytest.raises(duckdb.ConnectionException, match="closed"):
+        connection.execute("SELECT 1")
+
+
+def test_validation_disk_reserve_guard(config, monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(expansion.shutil, "disk_usage", lambda p: SimpleNamespace(free=8 * 1024**3))
+    with pytest.raises(PipelineError, match="reserve plus 4GB"):
+        with expansion._validation_connection(config):
+            pytest.fail("must not open validation connection")
+
+
+def test_validation_spill_limit_failure_cleanup(config):
+    telemetry = {}
+    with pytest.raises(PipelineError, match="spill_limit=4GB"):
+        with expansion._validation_connection(config, memory_limit="32MB", telemetry=telemetry) as connection:
+            # Lower only this synthetic connection quota to exercise exhaustion cheaply.
+            connection.execute("SET max_temp_directory_size = 1000000")
+            connection.execute("CREATE TABLE sorted AS SELECT i, repeat(md5(i::VARCHAR),4) p "
+                               "FROM range(400000) t(i) ORDER BY p")
+    assert not Path(telemetry["spill_directory"]).exists()
+
+
+def test_validation_reserve_drop_is_failure(config, monkeypatch):
+    import time
+    from types import SimpleNamespace
+
+    calls = []
+    def free_disk(path):
+        calls.append(path)
+        return SimpleNamespace(free=20 * 1024**3 if len(calls) == 1 else 7 * 1024**3)
+    monkeypatch.setattr(expansion.shutil, "disk_usage", free_disk)
+    telemetry = {}
+    with pytest.raises(PipelineError, match="below 8GiB"):
+        with expansion._validation_connection(config, telemetry=telemetry):
+            time.sleep(0.4)
+    assert len(calls) > 1
+    assert not Path(telemetry["spill_directory"]).exists()

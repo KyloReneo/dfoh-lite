@@ -2,6 +2,10 @@
 
 import importlib
 import os
+import shutil
+import tempfile
+import threading
+from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -140,7 +144,90 @@ def _check_compatibility(config: Config, parent: Config) -> None:
         raise PipelineError("Parent must be an exact chronological prefix")
 
 
-def _validate_rows(paths: dict, config: Config, sources: list[dict]) -> dict:
+VALIDATION_RESERVE = 8 * 1024**3
+VALIDATION_SPILL_LIMIT = 4_000_000_000
+
+
+@contextmanager
+def _validation_connection(
+    config: Config, *, memory_limit: str | None = None, telemetry: dict | None = None,
+) -> Iterator[duckdb.DuckDBPyConnection]:
+    """Owned spill lifetime encloses an explicitly closed validation-only connection.
+
+    The environment override changes resource settings, never publication identities.
+    Initial headroom covers the entire bounded spill allowance; a watchdog also
+    interrupts queries if another writer consumes the invariant disk reserve.
+    """
+    memory = memory_limit or os.environ.get("DFOH_UPDATE_VALIDATION_MEMORY_LIMIT", "1GB")
+    temporary_root = config.paths.raw.parent / "tmp"
+    temporary_root.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(temporary_root).free < VALIDATION_RESERVE + VALIDATION_SPILL_LIMIT:
+        raise PipelineError("Update validation requires 8GiB reserve plus 4GB spill allowance")
+    stats = telemetry if telemetry is not None else {}
+    stats.update(memory_limit=memory, threads=1, max_spill_bytes=VALIDATION_SPILL_LIMIT,
+                 peak_spill_bytes=0)
+    with tempfile.TemporaryDirectory(prefix="dfoh-update-validation-", dir=temporary_root) as temporary:
+        spill = Path(temporary)
+        stats["spill_directory"] = str(spill)
+        connection = None
+        watcher = None
+        stop = threading.Event()
+        disk_errors: list[str] = []
+
+        def sample() -> None:
+            try:
+                used = sum(p.stat().st_size for p in spill.iterdir() if p.is_file())
+                stats["peak_spill_bytes"] = max(stats["peak_spill_bytes"], used)
+                if shutil.disk_usage(temporary_root).free < VALIDATION_RESERVE:
+                    disk_errors.append("Update validation interrupted: free disk below 8GiB reserve")
+            except FileNotFoundError:
+                # DuckDB may delete a spill file between enumeration and stat.
+                return
+            except OSError as exc:
+                disk_errors.append(f"Update validation disk monitoring failed: {exc}")
+
+        def watch() -> None:
+            while not stop.wait(0.25):
+                sample()
+                if disk_errors:
+                    if connection is not None:
+                        connection.interrupt()
+                    return
+
+        try:
+            connection = duckdb.connect(config={
+                "memory_limit": memory, "threads": "1", "temp_directory": str(spill),
+                "max_temp_directory_size": "4GB",
+            })
+            watcher = threading.Thread(target=watch, name="dfoh-validation-disk", daemon=True)
+            watcher.start()
+            yield connection
+            sample()
+            if disk_errors:
+                raise PipelineError(disk_errors[0])
+        except duckdb.Error as exc:
+            reason = disk_errors[0] if disk_errors else (
+                f"Exact update validation failed (memory_limit={memory}, threads=1, "
+                f"spill_limit=4GB): {exc}"
+            )
+            raise PipelineError(reason) from exc
+        finally:
+            stop.set()
+            if watcher is not None:
+                watcher.join()
+            if connection is not None:
+                try:
+                    sample()
+                finally:
+                    connection.close()
+            stats["spill_cleaned"] = False
+    stats["spill_cleaned"] = not spill.exists()
+
+
+def _validate_rows(
+    paths: dict, config: Config, sources: list[dict], *,
+    memory_limit: str | None = None, telemetry: dict | None = None,
+) -> dict:
     """Preserve duplicate observations; reject wrong IDs/provenance and edge multiplicity."""
     by_name = {Path(s["path"]).name: s["sha256"] for s in sources}
     for name in OUTPUTS:
@@ -173,7 +260,7 @@ def _validate_rows(paths: dict, config: Config, sources: list[dict]) -> dict:
                     raise PipelineError("Invalid withdrawal identity")
     files = [str(p) for p in dataset_files(paths["routes_clean"])]
     edge_files = [str(p) for p in dataset_files(paths["observed_edges"])]
-    with duckdb.connect(config={"memory_limit": "512MB", "threads": "1", "temp_directory": ""}) as c:
+    with _validation_connection(config, memory_limit=memory_limit, telemetry=telemetry) as c:
         c.read_parquet(files).create_view("routes")
         c.read_parquet(edge_files).create_view("actual")
         # Exact multiset comparison: EXCEPT ALL retains duplicate edge occurrences.
