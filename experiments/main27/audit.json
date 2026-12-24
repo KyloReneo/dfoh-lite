@@ -1,0 +1,32 @@
+{
+  "distinct_links": 78000,
+  "verified_rib_witnesses": 78000,
+  "reserved_links_checked": 24647,
+  "overlap_train_test": 0,
+  "overlap_reserved": 0,
+  "verified_test_predictions": 18000,
+  "complete_rows": {
+    "rows": 14140,
+    "tn": 7331,
+    "fp": 142,
+    "fn": 240,
+    "tp": 6427,
+    "tpr": 0.9640017999100045,
+    "fpr": 0.019001739595878496,
+    "precision": 0.9783833155731466,
+    "f1": 0.9711393170142036,
+    "auc": 0.9963731440083957
+  },
+  "matched_path_lengths": {
+    "rows": 10626,
+    "tn": 5176,
+    "fp": 137,
+    "fn": 239,
+    "tp": 5074,
+    "tpr": 0.9550159984942593,
+    "fpr": 0.025785808394504048,
+    "precision": 0.9737094607560929,
+    "f1": 0.9642721398707715,
+    "auc": 0.9939981866920713
+  }
+}

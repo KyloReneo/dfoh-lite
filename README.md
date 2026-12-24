@@ -1,5 +1,9 @@
 # dfoh-lite
 
+The [main Random Forest experiment](experiments/main27/README.md) includes
+two compressed 27-feature datasets, a trained model and held-out predictions.
+You can replay the experiment without downloading the raw BGP archives.
+
 For the **27-feature export**, see [the offline walkthrough](docs/FULL_FEATURES.md).
 `dfoh export-ml-full` extends the existing 18 topology values with three path
 scores, five peering distances and one bidirectionality flag per link and path.
@@ -12,7 +16,7 @@ it unchanged for checkpoint resume. `python -m dfoh.deployment` provides a Linux
 single-worker lock and graceful service signals for explicitly selected stages.
 
 Historical BGP new-link candidates and separate, dated DFOH-style handoffs.
-This is **not a hijack classifier**. For installation, path-independent team use,
+For installation, path-independent team use,
 portable catalog recipes, GitHub inclusion rules and current limitations, start
 with [the team handoff guide](docs/TEAM_HANDOFF.md).
 
@@ -332,7 +336,7 @@ seconds. Press Ctrl+C to stop watching.
 
 Historical data-pipeline prototype inspired by **DFOH: A System to Detect
 Forged-Origin BGP Hijacks**. It hands reproducible typed datasets to the graph,
-feature, attack-generation, and ML teams; it is not a detector/classifier.
+feature, attack-generation and ML teams. The offline classifier is a separate experiment.
 
 ## 2. What forged-origin hijacks are
 
@@ -369,8 +373,9 @@ retries; permanent 4xx do not. Invalid existing files fail unless
 
 The [optional feature stage](docs/FULL_FEATURES.md) combines the topology
 measurements with AS-path scores, PeeringDB, AS organizations, RADb and
-customer cones. A final hijack classifier, RPKI validation, attack generation,
-multi-collector monitoring and paper-level evaluation remain outside this stage.
+customer cones. The main classifier uses offline simulated examples.
+Multi-collector monitoring, RPKI validation and live incident confirmation
+remain outside this stage.
 
 ## 6. Data sources
 

@@ -1,0 +1,104 @@
+{
+  "seed": 20240416,
+  "train_per_class": 30000,
+  "test_per_class": 9000,
+  "blocked_pairs": 24647,
+  "nodes": 76842,
+  "edges": 499443,
+  "core": 76842,
+  "bridges": 28284,
+  "eligible_normal": 121383,
+  "clusters": {
+    "0": 76620,
+    "4": 24,
+    "1": 153,
+    "3": 26,
+    "2": 18
+  },
+  "redrawn_cells": 1988,
+  "inputs": {
+    "graph": {
+      "name": "midnight_graph.tsv",
+      "sha256": "b01185033081cdb66e8fb187b5f68e4c48b4b7bd12e9e2ea364f84ad91503828"
+    },
+    "previous": {
+      "name": "graph.tsv",
+      "sha256": "9b8789a9adfc369d237894244dbb5c01c9b06e3bf83f5b82be395a0defb3c979"
+    },
+    "irr": {
+      "name": "irr.tsv",
+      "sha256": "b37a4b06f7ba9c87937c3ccad14662dd2e29b2aa45b3ab9d253c870f828cb1a8"
+    },
+    "cones": {
+      "name": "asrank-20240401.csv",
+      "sha256": "d07b72db1b6d146d2eb3073262f7399a29fbceda369fd141ab4b77a1ffb13a40"
+    },
+    "rib": {
+      "name": "paths_midnight.tsv",
+      "sha256": "7be7b8e697c798723cf8cacc826c0d71c667b7ee203a2b5c157695feeb7a2a3b"
+    },
+    "aux_train": {
+      "name": "train.csv",
+      "sha256": "f877a9f50f9e7c954364ea7f09b5ed03052945100c3c0a3c8ef635bf54801064"
+    },
+    "aux_test": {
+      "name": "test.csv",
+      "sha256": "1d54d614409c164483abe1038c8e591f1207fa29c86dc8397e0cab288c659662"
+    },
+    "candidates": {
+      "name": "ml_features_27.csv",
+      "sha256": "326cfb803332306bb5a7b838b5fe3e07b823d9c6e1d64a552de487d4b4e0fe2d"
+    },
+    "peeringdb": {
+      "name": "peeringdb_2_dump_2024_04_13.json",
+      "sha256": "05e5dd549b1d8cae6f7b23562b4fe3fa10b938eefe0dca7dd3259f0538ccc50a"
+    },
+    "as_org": {
+      "name": "20240401.as-org2info.jsonl.gz",
+      "sha256": "f2e46d79cf285276f8d634fc64fbe2022b19364531177226031f801567064074"
+    },
+    "radb": {
+      "name": "radb.db.20240414.gz",
+      "sha256": "84263797fbd6b46339d4fb9f08ecc10a01f0701937187a9f44b1cdf9d9b0fce4"
+    },
+    "info.json": {
+      "name": "info.json",
+      "sha256": "d679711ac606eb19dbabd74e59f6b6f9174e7e6395d4f97cac3c6786884c74cf"
+    },
+    "rf_degree.joblib": {
+      "name": "rf_degree.joblib",
+      "sha256": "7060159b37199ce8858be0af4b7a774c206caa44d2e00ade6e60e356b1e7ec29"
+    },
+    "rf_cone.joblib": {
+      "name": "rf_cone.joblib",
+      "sha256": "0f4d77d90a7e3fec993fb0db3750345bc438d9f7f1f3f29b0c8693f2e3780304"
+    },
+    "rf_cone_degree.joblib": {
+      "name": "rf_cone_degree.joblib",
+      "sha256": "3d289b2c1f72574f29798c56544a91621ee9a1d1256a36a9219c2c491be48650"
+    }
+  },
+  "samples_sha256": "ffc98b339ef4678a8c708f6c5dbcd06f1c24af2db9e342f99b431eb539690e3f",
+  "topology_parity_checks": 12,
+  "cutoff": "2024-04-15T00:00:00+00:00",
+  "splits": {
+    "train": {
+      "sha256": "e9edb31347110b871bf5f8caf7828da0c32d091217e86cebb7e320a78b95e341",
+      "keys_sha256": "b8f428dd30813ebc9de409393492b233152771d2a6001917c5ad268e9946c1d7",
+      "rows": 60000,
+      "positive": 30000,
+      "missing_cone": 29,
+      "missing_peering": 13001,
+      "bidirectional": 922
+    },
+    "test": {
+      "sha256": "756f07517e137c4ffb6863c7d35c0c7c4340641981477925909f2ebcc1009a48",
+      "keys_sha256": "cbcca6d03819dcf6bdff7b5de9b530c7cc2e08be641be1e08c16bc4514fa2164",
+      "rows": 18000,
+      "positive": 9000,
+      "missing_cone": 7,
+      "missing_peering": 3857,
+      "bidirectional": 263
+    }
+  }
+}

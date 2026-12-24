@@ -1,0 +1,31 @@
+{
+  "model": "RandomForestClassifier",
+  "seed": 20240416,
+  "sklearn": "1.4.2",
+  "train": 60000,
+  "tune": 15000,
+  "fit": 45000,
+  "test": 18000,
+  "threshold": 0.5,
+  "n_estimators": 100,
+  "best_params": {
+    "max_depth": 12,
+    "max_features": "sqrt",
+    "min_samples_leaf": 3
+  },
+  "cv_auc": 0.99489408,
+  "metrics": {
+    "tn": 8826,
+    "fp": 174,
+    "fn": 292,
+    "tp": 8708,
+    "tpr": 0.9675555555555555,
+    "fpr": 0.019333333333333334,
+    "precision": 0.9804098176086466,
+    "f1": 0.9739402751370093,
+    "auc": 0.996524913580247
+  },
+  "dataset_sha256": "fe8f8cbd8bd92b127f1cba1e3b03692ab3ee0bb5110dfe23f7db924e62c22e69",
+  "portable_max_error": 0.0,
+  "model_sha256": "49654f5bbd8ff90cdbc80746095722d527abe60734105afca8b5b2d511a4e128"
+}

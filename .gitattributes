@@ -9,3 +9,7 @@
 *.service text eol=lf
 *.pdf binary
 *.mrt binary
+experiments/main27/*.json text eol=lf
+experiments/main27/*.csv text eol=lf
+*.csv.gz binary
+*.npz binary
