@@ -1,5 +1,9 @@
 # dfoh-lite
 
+For the **27-feature export**, see [the offline walkthrough](docs/FULL_FEATURES.md).
+`dfoh export-ml-full` extends the existing 18 topology values with three path
+scores, five peering distances and one bidirectionality flag per link and path.
+
 Ubuntu 26.04/systemd deployment (recommended isolated Python 3.12): see [SERVER_DEPLOYMENT.md](docs/SERVER_DEPLOYMENT.md),
 `configs/server.yaml`, and `scripts/server_preflight.py`. Installation/preflight
 does not start production processing. The optional `DFOH_DATA_ROOT` absolute
@@ -363,10 +367,10 @@ retries; permanent 4xx do not. Invalid existing files fail unless
 
 ## 5. What the pipeline does not do
 
-No ML classifier, feature calculation, graph algorithms, dashboard, server,
-external database, RPKI validation, or attack generator. No original DFOH
-API/database dependency. PeeringDB, IRR, customer cones, multiple collectors,
-a 300-day history, real-time collection, and paper-level evaluation are deferred.
+The [optional feature stage](docs/FULL_FEATURES.md) combines the topology
+measurements with AS-path scores, PeeringDB, AS organizations, RADb and
+customer cones. A final hijack classifier, RPKI validation, attack generation,
+multi-collector monitoring and paper-level evaluation remain outside this stage.
 
 ## 6. Data sources
 

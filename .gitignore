@@ -57,3 +57,4 @@ build/
 
 # Packaging outputs
 *.whl
+*.joblib

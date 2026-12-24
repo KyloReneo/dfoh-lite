@@ -7,6 +7,7 @@ import math
 import os
 import sqlite3
 import tempfile
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -160,15 +161,19 @@ def export_ml_topological(candidates: Path, evidence: Path, features: Path, topo
     validate_parquet(evidence, CANDIDATE_PATHS, config.parser.batch_rows)
     identity = _inputs(candidates, evidence, features, topology, config)
     output_directory.mkdir(parents=True, exist_ok=True)
-    fcntl = importlib.import_module("fcntl")
-    with (output_directory / ".export.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    # Both platforms release the nonblocking exclusive lock on file close.
+    with (output_directory / ".export.lock").open("a+b") as lock:
+        if os.name == "nt":
+            msvcrt = importlib.import_module("msvcrt")
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl = importlib.import_module("fcntl")
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
             return _publish(candidates, evidence, features, topology, output_directory, config, identity)
         except sqlite3.IntegrityError as exc:
             raise PipelineError("Duplicate candidate or feature keys") from exc
-        finally:
-            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def validate_ml_csv(path: Path, config: Config) -> int:
@@ -229,7 +234,7 @@ def _publish(candidates, evidence, features, topology, output_directory, config,
         write_json(owner, request)
     with tempfile.TemporaryDirectory(prefix=".ml-export-", dir=output_directory) as temporary:
         stage = Path(temporary)
-        with sqlite3.connect(stage / "join.sqlite") as connection:
+        with closing(sqlite3.connect(stage / "join.sqlite")) as connection, connection:
             count = _write_csv(connection, stage / FILENAME, candidates, evidence, features, config)
         if _inputs(candidates, evidence, features, topology, config) != identity:
             raise PipelineError("ML export inputs changed during processing")
