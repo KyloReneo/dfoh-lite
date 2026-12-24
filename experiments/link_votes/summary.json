@@ -1,0 +1,37 @@
+{
+  "counts": {
+    "links": 647,
+    "paths": 4593,
+    "positive_paths": 312,
+    "alerts": 54,
+    "no_alerts": 593,
+    "ties": 9,
+    "single_path_alerts": 19,
+    "checked_paths": 4102,
+    "checked_links": 622,
+    "checked_alerts": 51,
+    "checked_single_path_alerts": 17,
+    "checked_multi_path_majority": 25,
+    "checked_no_alerts": 571,
+    "checked_ties": 9,
+    "abstained": 25,
+    "alerts_without_checked_paths": 3,
+    "changed_decisions_on_covered_links": 0
+  },
+  "model_sha256": "49654f5bbd8ff90cdbc80746095722d527abe60734105afca8b5b2d511a4e128",
+  "input_sha256": "326cfb803332306bb5a7b838b5fe3e07b823d9c6e1d64a552de487d4b4e0fe2d",
+  "first_seen": "2024-04-15T00:00:02.000000+00:00",
+  "last_seen": "2024-04-15T01:59:59.000000+00:00",
+  "catalog": {
+    "source": "https://github.com/li-ch/bgp-incidents",
+    "sha256": "09bfa048ade71204bc5dfa4fa34380ebfaf7c623f5531ea57a1210c7a3617ead",
+    "records": 42,
+    "months": [
+      "202404"
+    ],
+    "same_month_records": 0
+  },
+  "label_status": "unverified",
+  "threshold": 0.5,
+  "min_vote_share": 0.5
+}

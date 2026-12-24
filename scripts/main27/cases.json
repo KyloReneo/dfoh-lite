@@ -1,0 +1,18 @@
+[
+  {
+    "event": "KLAYswap",
+    "reported_start": "2022-02-03T01:04:20Z",
+    "prefix": "211.249.221.0/24",
+    "terminal_pair": [6461, 9457],
+    "reported_paths": ["3257 6461 9457", "40630 6939 6461 9457", "54574 6461 9457", "6939 6461 9457"],
+    "source": "https://manrs.org/2022/02/klayswap-another-bgp-hijack-targeting-crypto-wallets/"
+  },
+  {
+    "event": "Celer cBridge",
+    "reported_start": "2022-08-17T19:39:50Z",
+    "prefix": "44.235.216.0/24",
+    "terminal_pair": [209243, 14618],
+    "reported_paths": ["34854 1299 209243 14618"],
+    "source": "https://www.coinbase.com/blog/celer-bridge-incident-analysis"
+  }
+]

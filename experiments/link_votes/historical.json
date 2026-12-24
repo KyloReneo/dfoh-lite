@@ -1,0 +1,284 @@
+{
+  "model_sha256": "49654f5bbd8ff90cdbc80746095722d527abe60734105afca8b5b2d511a4e128",
+  "model_vintage": "2024-04-15T00:00:00+00:00",
+  "mode": "retrospective_positive_controls",
+  "target_overlap": 0,
+  "events": [
+    {
+      "collector": "rrc00",
+      "window_start": "2022-02-03T01:00:00+00:00",
+      "window_end_exclusive": "2022-02-03T01:10:00+00:00",
+      "first_announcement": "2022-02-03T01:04:18+00:00",
+      "last_announcement": "2022-02-03T01:05:36+00:00",
+      "matching_announcements": 184,
+      "distinct_paths": 118,
+      "event": "KLAYswap",
+      "reported_start": "2022-02-03T01:04:20Z",
+      "prefix": "211.249.221.0/24",
+      "terminal_pair": [
+        6461,
+        9457
+      ],
+      "reported_paths": [
+        "3257 6461 9457",
+        "40630 6939 6461 9457",
+        "54574 6461 9457",
+        "6939 6461 9457"
+      ],
+      "source": "https://manrs.org/2022/02/klayswap-another-bgp-hijack-targeting-crypto-wallets/",
+      "reported_paths_also_seen_at_rrc00": 0,
+      "graph": {
+        "date": "20220203",
+        "caida_edges": 420877,
+        "combined_edges": 446554,
+        "directed_rib_edges": 203178,
+        "sha256": {
+          "bview.20220203.0000.gz": "6cc24d1e8e26782462558ff2289d3202b5bcc552576074b4f6b6d4591f6c29cf",
+          "20220201.as-rel.txt.bz2": "af0717f550e5c6fc8eddeff82478cb9abfa68bdd51e7ee00cdb65f4d49c3762e",
+          "links.tsv": "3918dd8b82b20a912daecdc19a8e792902a4278ce6ed9717cb25a472edf5e2d3",
+          "directed.tsv": "392fc0ba4d775b42cdc4d9c9266edb1408311bf626a713ac30715cc40941b55a"
+        }
+      },
+      "topology_fallback": null,
+      "sha256": {
+        "20220101.as-org2info.jsonl.gz": "6b1df43797d498fd5a73236a527b9a8a631643f477ee4ff9734ba154c4565db8",
+        "peeringdb_2_dump_2022_02_01.json": "fade2f3ff19a3f0e93cc101233f66a0e2d31c91f2f33524b68e06dc0a42cb9f8",
+        "asrank-20220201.csv": "5bd0bf67b74158cee1b948984ce7d719cce80295cad0a54f4931932a9205778d",
+        "updates.20220203.0100.gz": "ee7da69ed4cfc250af0d7867771a1d5934294c16538d85c8bcadbadf2a079957",
+        "updates.20220203.0105.gz": "75abb3bec3dbf5924f24ab3a3339555f5b983f2840d367365dfe095eb42c209d"
+      },
+      "missing_radb": "radb.db.220202.gz",
+      "directions": {
+        "bgp_low_high": 1,
+        "bgp_high_low": 0,
+        "radb_low_high": null,
+        "radb_high_low": null,
+        "bidi": null
+      },
+      "missing_peering": [],
+      "bidi_sensitivity": {
+        "reported": {
+          "0": {
+            "paths": 4,
+            "positive_votes": 0,
+            "vote_share": 0.0,
+            "tie": false,
+            "decision": "no_alert"
+          },
+          "1": {
+            "paths": 4,
+            "positive_votes": 0,
+            "vote_share": 0.0,
+            "tie": false,
+            "decision": "no_alert"
+          }
+        },
+        "rrc00": {
+          "0": {
+            "paths": 118,
+            "positive_votes": 2,
+            "vote_share": 0.01694915254237288,
+            "tie": false,
+            "decision": "no_alert"
+          },
+          "1": {
+            "paths": 118,
+            "positive_votes": 1,
+            "vote_share": 0.00847457627118644,
+            "tie": false,
+            "decision": "no_alert"
+          }
+        }
+      },
+      "reported": {
+        "bidi_0": {
+          "all": {
+            "paths": 4,
+            "positive_votes": 0,
+            "vote_share": 0.0,
+            "tie": false,
+            "decision": "no_alert"
+          },
+          "complete": {
+            "paths": 4,
+            "positive_votes": 0,
+            "vote_share": 0.0,
+            "tie": false,
+            "decision": "no_alert"
+          }
+        },
+        "bidi_1": {
+          "all": {
+            "paths": 4,
+            "positive_votes": 0,
+            "vote_share": 0.0,
+            "tie": false,
+            "decision": "no_alert"
+          },
+          "complete": {
+            "paths": 4,
+            "positive_votes": 0,
+            "vote_share": 0.0,
+            "tie": false,
+            "decision": "no_alert"
+          }
+        }
+      },
+      "rrc00": {
+        "bidi_0": {
+          "all": {
+            "paths": 118,
+            "positive_votes": 2,
+            "vote_share": 0.01694915254237288,
+            "tie": false,
+            "decision": "no_alert"
+          },
+          "complete": {
+            "paths": 118,
+            "positive_votes": 2,
+            "vote_share": 0.01694915254237288,
+            "tie": false,
+            "decision": "no_alert"
+          }
+        },
+        "bidi_1": {
+          "all": {
+            "paths": 118,
+            "positive_votes": 1,
+            "vote_share": 0.00847457627118644,
+            "tie": false,
+            "decision": "no_alert"
+          },
+          "complete": {
+            "paths": 118,
+            "positive_votes": 1,
+            "vote_share": 0.00847457627118644,
+            "tie": false,
+            "decision": "no_alert"
+          }
+        }
+      }
+    },
+    {
+      "collector": "rrc00",
+      "window_start": "2022-08-17T19:35:00+00:00",
+      "window_end_exclusive": "2022-08-17T19:45:00+00:00",
+      "first_announcement": "2022-08-17T19:39:50+00:00",
+      "last_announcement": "2022-08-17T19:41:24+00:00",
+      "matching_announcements": 93,
+      "distinct_paths": 79,
+      "event": "Celer cBridge",
+      "reported_start": "2022-08-17T19:39:50Z",
+      "prefix": "44.235.216.0/24",
+      "terminal_pair": [
+        209243,
+        14618
+      ],
+      "reported_paths": [
+        "34854 1299 209243 14618"
+      ],
+      "source": "https://www.coinbase.com/blog/celer-bridge-incident-analysis",
+      "reported_paths_also_seen_at_rrc00": 1,
+      "graph": {
+        "date": "20220817",
+        "caida_edges": 430136,
+        "combined_edges": 455472,
+        "directed_rib_edges": 205475,
+        "sha256": {
+          "bview.20220817.0000.gz": "04652d0109ee25c4cfe0aecbbf7becc1d8662ab1d59e6f4240d08ccc33caba8b",
+          "20220801.as-rel.txt.bz2": "446874db6d5bceec96e83beb5be3da12966ac8a40b1242f053c502b8c291c5c1",
+          "links.tsv": "1233de5679d95c11f902342acb168b17f0c956190f7ae27d402710edd6c6d276",
+          "directed.tsv": "065c264c3b916f388245e35183dd1654534f4b4d6eb7104ec89fb441d74b84e9"
+        }
+      },
+      "topology_fallback": null,
+      "sha256": {
+        "20220701.as-org2info.jsonl.gz": "e223079a08b6ef42b7ecbab94d3da135abbd29a268b304b6e5606fe3602cf66f",
+        "peeringdb_2_dump_2022_08_13.json": "8856631d219aaf8cbd13fd12ff37cc164a7e8343318b33d42edb824c5426cc6b",
+        "asrank-20220801.csv": "b52d735ffc0c6a443c39696dd71e8490b18fca9f03b32eb018ad8ecea2ab4b84",
+        "updates.20220817.1935.gz": "99f93233385f6513812aa204804d56631f4f23610f5ed5ba13157bae3d93b0e4",
+        "updates.20220817.1940.gz": "5edde642bd06e15e88bb39a5e92352287aa3d1cfdd260a019a3f8f487e95a6fe",
+        "radb.db.220816.gz": "bb58cd3f10488a21479c839c71be3b569c14317e71b694fce781ee6de0aa074d"
+      },
+      "missing_radb": null,
+      "directions": {
+        "bgp_low_high": 0,
+        "bgp_high_low": 1,
+        "radb_low_high": 0,
+        "radb_high_low": 0,
+        "bidi": 0
+      },
+      "missing_peering": [],
+      "bidi_sensitivity": {
+        "reported": {
+          "0": {
+            "paths": 1,
+            "positive_votes": 1,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          },
+          "1": {
+            "paths": 1,
+            "positive_votes": 1,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          }
+        },
+        "rrc00": {
+          "0": {
+            "paths": 79,
+            "positive_votes": 79,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          },
+          "1": {
+            "paths": 79,
+            "positive_votes": 79,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          }
+        }
+      },
+      "reported": {
+        "observed": {
+          "all": {
+            "paths": 1,
+            "positive_votes": 1,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          },
+          "complete": {
+            "paths": 1,
+            "positive_votes": 1,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          }
+        }
+      },
+      "rrc00": {
+        "observed": {
+          "all": {
+            "paths": 79,
+            "positive_votes": 79,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          },
+          "complete": {
+            "paths": 79,
+            "positive_votes": 79,
+            "vote_share": 1.0,
+            "tie": false,
+            "decision": "alert"
+          }
+        }
+      }
+    }
+  ]
+}

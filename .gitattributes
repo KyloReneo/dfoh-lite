@@ -13,3 +13,5 @@ experiments/main27/*.json text eol=lf
 experiments/main27/*.csv text eol=lf
 *.csv.gz binary
 *.npz binary
+experiments/link_votes/*.csv text eol=lf
+experiments/link_votes/*.json text eol=lf

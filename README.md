@@ -1,5 +1,9 @@
 # dfoh-lite
 
+The [link vote and incident replay](experiments/link_votes/README.md) applies
+the frozen classifier to 647 observed candidates, audits incomplete rows and
+compares two documented events with archived RRC00 updates.
+
 The [main Random Forest experiment](experiments/main27/README.md) includes
 two compressed 27-feature datasets, a trained model and held-out predictions.
 You can replay the experiment without downloading the raw BGP archives.

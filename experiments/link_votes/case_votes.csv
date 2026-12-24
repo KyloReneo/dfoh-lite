@@ -1,0 +1,7 @@
+event,source,scenario,paths,positive_votes,vote_share,tie,decision
+KLAYswap,reported,bidi_0,4,0,0.0,False,no_alert
+KLAYswap,reported,bidi_1,4,0,0.0,False,no_alert
+KLAYswap,rrc00,bidi_0,118,2,0.01694915254237288,False,no_alert
+KLAYswap,rrc00,bidi_1,118,1,0.00847457627118644,False,no_alert
+Celer cBridge,reported,observed,1,1,1.0,False,alert
+Celer cBridge,rrc00,observed,79,79,1.0,False,alert
