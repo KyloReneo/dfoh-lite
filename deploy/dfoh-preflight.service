@@ -1,0 +1,21 @@
+# EXAMPLE: adapt user/paths before installing; enabling does NOT process data.
+[Unit]
+Description=DFOH offline deployment preflight (no production processing)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=dfoh
+Group=dfoh
+WorkingDirectory=/opt/dfoh-lite
+Environment=PYTHONUNBUFFERED=1
+Environment=NO_COLOR=1
+ExecStart=/opt/dfoh-lite/.venv/bin/python /opt/dfoh-lite/scripts/server_preflight.py --root /opt/dfoh-lite --config configs/server.yaml --data-root /srv/dfoh
+StandardOutput=journal
+StandardError=journal
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+# Immutable incremental 2h child; expand-updates consumes verified cache only.
+# DFOH_DATA_ROOT or the service wrapper overrides paths with <root>/{raw,interim,processed}.
+# Existing 30m publication remains unchanged; no processing starts on config load.
+# Ubuntu 26.04: use isolated Python 3.12; never replace the OS interpreter.
+# Runtime guards remain 8GiB reserve, DuckDB 512MB/one thread/spill <=4GB.
+run:
+  run_id: rrc00-2024-04-15-server-2h-v1
+  detection_date: '2024-04-15'
+sources:
+  ripe_ris:
+    collector: rrc00
+    updates_start: '2024-04-15T00:00:00Z'
+    updates_end: '2024-04-15T02:00:00Z'
+    historical_update_days: 0
+parser:
+  backend: python
+  batch_rows: 10000
+  persist_mrt_records: false
+storage:
+  parquet_row_group_size: 10000
+paths:
+  raw: data/server/raw
+  interim: data/server/interim
+  processed: data/server/processed
+rib_compact:
+  cleanup_parts_after_success: true

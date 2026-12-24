@@ -1,0 +1,5 @@
+{"event_time":"2024-04-15T00:00:03Z","collector":"rrc00","record_type":"update","message_type":"announcement","peer_asn":1,"peer_ip":"192.0.2.1","prefix":"203.0.113.0/24","as_path_raw":"1 2 2 3","next_hop":"192.0.2.2","source_file":"fixture"}
+{"event_time":"2024-04-15T00:00:04Z","collector":"rrc00","record_type":"update","message_type":"announcement","peer_asn":3,"prefix":"198.51.100.0/24","as_path_raw":"3 2 1","source_file":"fixture"}
+{"event_time":"2024-04-15T00:00:05Z","collector":"rrc00","record_type":"update","message_type":"withdrawal","peer_asn":1,"prefix":"203.0.113.0/24","source_file":"fixture"}
+{"event_time":"2024-04-15T00:00:06Z","collector":"rrc00","record_type":"update","message_type":"announcement","peer_asn":1,"prefix":"192.0.2.0/24","as_path_raw":"1 64512","source_file":"fixture"}
+{"event_time":"2024-04-15T00:00:07Z","collector":"rrc00","record_type":"update","message_type":"announcement","peer_asn":1,"prefix":"192.0.2.0/24","as_path_raw":"1","source_file":"fixture"}

@@ -1,0 +1,1 @@
+"""Validated standalone team handoffs."""

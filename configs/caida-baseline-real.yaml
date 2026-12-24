@@ -1,0 +1,14 @@
+# Normalize the verified cached CAIDA snapshot only; no downloads or MRT parsing.
+run:
+  run_id: caida-2024-04-01-baseline-real-v1
+  detection_date: '2024-04-15'
+sources:
+  caida:
+    snapshot_date: '2024-04-01'
+    relationships_file: 20240401.as-rel.txt.bz2
+parser:
+  batch_rows: 10000
+paths:
+  raw: data/raw
+  interim: data/interim/caida-baseline-real
+  processed: data/processed/caida-baseline-real

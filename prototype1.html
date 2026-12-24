@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="گزارش جامع پیشرفت dfoh-lite؛ RIB واقعی، نامزدهای سی‌دقیقه‌ای، خروجی DFOH، غنی‌سازی تاریخی و تحویل تیمی">
+<title>نمونهٔ اولیهٔ ۱ — گزارش جامع پیشرفت و تحویل dfoh-lite</title>
+<style>
+@page { size: A4; margin: 16mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #172b3a; background: #edf3f6; font-family: Tahoma, 'Segoe UI', sans-serif; font-size: 10.5pt; line-height: 1.95; }
+main { max-width: 1150px; margin: auto; background: white; padding: 32px 46px; }
+h1 { color: #123e59; font-size: 29pt; line-height: 1.6; }
+h2 { color: #123e59; font-size: 19pt; border-bottom: 2px solid #168b91; padding-bottom: 8px; margin-top: 36px; }
+h3 { color: #11626c; font-size: 12.5pt; margin: 20px 0 6px; }
+p { margin: 8px 0; }
+a { color: #075f91; }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 9.5pt; }
+th, td { border: 1px solid #cedde5; padding: 9px; text-align: right; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #e8f3f5; }
+tr { break-inside: avoid; }
+code, .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: Consolas, monospace; overflow-wrap: anywhere; max-width: 100%; }
+pre { direction: ltr; unicode-bidi: isolate; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; background: #f0f5f7; padding: 16px; border-left: 4px solid #168b91; line-height: 1.7; font-size: 9pt; }
+.note, .warning { padding: 14px 18px; margin: 16px 0; border-right: 5px solid #168b91; background: #eef7f5; }
+.warning { background: #fff6e9; border-color: #c18120; }
+.badge { display: inline-block; background: #123e59; color: white; border-radius: 6px; padding: 4px 12px; margin: 3px; }
+.small { font-size: 9pt; color: #506773; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0; }
+.metric { padding: 14px; background: #f0f6f8; border: 1px solid #d8e6eb; border-radius: 8px; }
+.metric b { display: block; font-size: 21pt; color: #123e59; }
+nav ul { columns: 2; padding-right: 24px; }
+footer { border-top: 1px solid #ccdce2; margin-top: 32px; padding-top: 12px; }
+@media (max-width: 700px) { main { padding: 18px; } nav ul { columns: 1; } h1 { font-size: 23pt; } table { font-size: 8.5pt; } }
+@media print { body, main { background: white; } main { padding: 0; max-width: none; } h2 { break-after: avoid; } pre, .note, .warning { break-inside: avoid; } a { color: inherit; } nav { break-after: page; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="ltr">DFOH-LITE • HISTORICAL DATA PROTOTYPE • TECHNICAL HANDOFF</p>
+<h1>از دادهٔ واقعی BGP<br>تا نامزد پیوند جدید و شواهد تاریخیِ قابل ممیزی</h1>
+<p><span class="badge">dfoh-lite 0.1.0</span> <span class="badge">Parquet schemas 2.0.0</span> <span class="badge">RRC00 • IPv4 • UTC</span></p>
+<p><b>بازبینی سند:</b> <span class="ltr">2026-11-30</span>. <b>پنجرهٔ آزمایش:</b> <code>2024-04-15T00:00:00Z</code> تا پیش از <code>2024-04-15T00:30:00Z</code>. مسیرها نسبت به ریشهٔ checkout هستند؛ نام کاربر و درایو توسعه‌دهنده بخشی از دستورالعمل نیست.</p>
+<div class="note"><b>اکنون چه داریم؟</b> RIB کامل RRC00 پردازش و ممیزی شده؛ مبنای CAIDA، شش update واقعی، اجتماع توپولوژی، ۱۸۷ نامزد با ۶٬۷۳۰ شاهد، خروجی DFOH-style، غنی‌سازی مستقل customer-cone، غنی‌سازی مستقل PeeringDB پیش از مشاهده و کاتالوگ views-only موجودند. کد برای همکاری GitHub بازبینی شده و آخرین اجرای کامل آفلاین ۲۰۷ آزمون موفق دارد.</div>
+<div class="warning"><b>مرز ادعا:</b> این پروژه هنوز classifier ربایش نیست. پیوند تازه، recurrence یا اشتراک IXP/facility اثبات حمله یا رابطهٔ تجاری نیست. attacker، victim، label، IRR/RADb، دادهٔ چندروزه و مدل تصمیم DFOH هنوز تولید نشده‌اند.</div>
+<div class="metrics"><div class="metric"><b>54,991,005</b>عنصر RIB واقعی</div><div class="metric"><b>499,443</b>یال توپولوژی شناخته‌شده</div><div class="metric"><b>187 / 6,730</b>نامزد / شاهد سی‌دقیقه‌ای</div><div class="metric"><b>207</b>آزمون موفق بازبینی اخیر</div></div>
+</header>
+<nav aria-label="فهرست مطالب">
+<h2>فهرست</h2><ul>
+<li><a href="#architecture">۱. دامنه و معماری</a></li><li><a href="#progress">۲. مسیر پیشرفت</a></li><li><a href="#contracts">۳. قرارداد و سیاست داده</a></li>
+<li><a href="#caida">۴. مبنای CAIDA</a></li><li><a href="#rib">۵. RIB کامل فشرده</a></li><li><a href="#resume">۶. مانیتورینگ، resume و cleanup</a></li>
+<li><a href="#updates">۷. updateهای واقعی</a></li><li><a href="#candidate">۸. توپولوژی و two-pass</a></li><li><a href="#export">۹. export DFOH و duplicates</a></li>
+<li><a href="#cones">۱۰. customer cone</a></li><li><a href="#pdb">۱۱. PeeringDB تاریخی</a></li><li><a href="#pdb-export">۱۲. غنی‌سازی PeeringDB</a></li>
+<li><a href="#catalog">۱۳. catalog و query</a></li><li><a href="#inventory">۱۴. نقشهٔ خروجی‌ها</a></li><li><a href="#portability">۱۵. تحویل و portability</a></li>
+<li><a href="#validation">۱۶. کیفیت و آزمون</a></li><li><a href="#gaps">۱۷. محدودیت و آمادگی DFOH</a></li><li><a href="#next">۱۸. گام بعد و منابع</a></li>
+</ul></nav>
+
+<section id="architecture">
+<h2>۱. دامنه و معماری فعلی</h2>
+<p>هدف فعلی ساخت dataset تاریخی و قابل‌ردیابی از پیوندهای تازه در مسیرهای BGP است؛ دیدگاه «تازه» نسبت به snapshotهای معلوم تعریف می‌شود. پذیرش واقعی انجام‌شده یک collector، یک RIB کامل و شش فایل update را پوشش می‌دهد. روز کامل با ۲۸۸ update اجرا نشده است. نتایج خام/حجیم محلی‌اند و با کد GitHub توزیع خودکار ندارند.</p>
+<pre>CAIDA relationships (2024-04-01) → normalized baseline_edges
+RRC00 full bview (2024-04-15) → compact edge / distinct-path aggregates
+CAIDA edges ∪ compact RIB edges → known_topology + provenance
+
+six updates [00:00,00:30) → independent source checkpoints
+  → detailed partitioned routes + directed observed edges
+  → combined published update datasets
+  → unseen normalized keys → matching evidence → candidate summaries
+  → DFOH-style new-edge export (direction, peer IP, recurrence)
+
+separate enrichment branches:
+  customer cones 2024-04-01 → customer-cone-enriched-v1
+  leakage-safe PeeringDB → peeringdb-enriched-v1
+
+completed outputs → relative-path DuckDB views + inventory / lineage / quality</pre>
+<p>حالت مفصل RIB هنوز در کد پشتیبانی می‌شود، اما run کامل واقعی فقط compact بوده است؛ هیچ dataset مفصل RIB route، MRT-record intermediate یا edge occurrence برای آن منتشر نشده است. full path evidence نامزدها فقط از updateهای مفصل می‌آید؛ compact RIB path شاهد مشاهدهٔ جدید نیست.</p>
+</section>
+
+<section id="progress">
+<h2>۲. مسیر پیشرفت؛ از fixture تا اجرای واقعی</h2>
+<ol>
+<li><b>زیرساخت پایه:</b> config strict، HTTPS، hash، compression validation، adapterهای BGPKIT Python/CLI، schema Arrow و آزمون آفلاین.</li>
+<li><b>قابلیت مشاهده:</b> Rich و psutil با status اتمی، رویدادهای مهم، RSS/RAM/disk و نرخ؛ بدون server یا orchestration سنگین.</li>
+<li><b>checkpoint پایدار:</b> ledger per-source، part hashes و resume از offset commitشده با replay decoder.</li>
+<li><b>RIB compact:</b> کاهش ذخیرهٔ تمام route/edge occurrence به aggregate؛ batchهای ۱۰٬۰۰۰، merge bounded و cleanup موفقیت‌محور.</li>
+<li><b>پذیرش واقعی:</b> RIB کامل با دو شکست WinError 5، دو resume و ممیزی نهایی؛ سپس normalization واقعی CAIDA.</li>
+<li><b>known topology:</b> اجتماع CAIDA و RIB با provenance؛ candidate فقط از update و غایب از هر دو تاریخچه.</li>
+<li><b>نامزدسازی مرحله‌ای:</b> یک update با ۶۶/۷۲۰، سپس شش update با ۱۸۷/۶٬۷۳۰؛ جایگزینی اجرای candidate پرهزینه با two-pass.</li>
+<li><b>DFOH handoff:</b> جهت/peer IP از منبع واقعی، حفظ multiplicity و recurrence سی‌دقیقه‌ای؛ بدون classification.</li>
+<li><b>دادهٔ جانبی تاریخی:</b> cone و PeeringDB با inspected schema، source provenance و کنترل leakage؛ دو export غنی‌شدهٔ مستقل.</li>
+<li><b>همکاری تیمی:</b> catalog view-only، root صریح، recipe configurable، تست relocation، CI و مستندات GitHub.</li>
+</ol>
+<p>گزارش اولیهٔ «۹۴ آزمون، schema 1.0.0، parser نصب نیست و دادهٔ واقعی نداریم» منقضی شده است. این HTML آن گزارش را جایگزین می‌کند. نسخهٔ بسته هنوز <code>0.1.0</code> است؛ این سند ادعای release، commit یا push انجام‌شده ندارد.</p>
+</section>
+
+<section id="contracts">
+<h2>۳. قراردادهای داده و قواعد ثابت</h2>
+<ul>
+<li>UTC، <code>timestamp[us, UTC]</code>، <code>date32</code>، ASN <code>uint32</code>، مسیر <code>list&lt;uint32&gt;</code> و Parquet/Zstandard.</li>
+<li>کلید بدون جهت <code>asn_low &lt; asn_high</code> است؛ left/right و hop جهت مشاهده را حفظ می‌کنند.</li>
+<li>AS set و confederation رد می‌شوند؛ private/reserved ASN، loop و prepend طبق سیاست جاری کنترل می‌شوند. تک-AS پذیرفته می‌شود اما یال نمی‌سازد.</li>
+<li>withdrawal مسیر/origin ندارد و edge تولید نمی‌کند. RIB attribute time می‌تواند قدیمی باشد؛ update باید در بازهٔ تنظیم‌شده قرار گیرد.</li>
+<li><code>observation_id</code> شناسهٔ مشاهده است و <code>path_id</code> alias سازگاری؛ <code>path_sequence_id</code> فقط توالی نرمال‌شده را hash می‌کند. unique_path_count فعلی تعداد توالی‌هاست.</li>
+<li>شناسهٔ مشاهده peer IP را شامل نمی‌شود؛ چند کپی canonical یکسان می‌توانند IP متفاوت منبع داشته باشند. بازیابی، multiset واقعی منبع را حفظ می‌کند، نه هویت غیرقابل اثبات هر کپی.</li>
+<li>تکرار observation حذف نمی‌شود؛ baseline/candidate/aggregate با کلید منطقی یکتا هستند. null دادهٔ غایب است، نه صفر/false.</li>
+</ul>
+<pre>observation_id = SHA256(compact JSON [collector, peer_asn, prefix, UTC time, path])
+path_sequence_id = SHA256(compact JSON [normalized ASNs])</pre>
+<p>مرجع پایه <a href="src/dfoh/preprocessing/schemas.py">schemas.py</a> و schemaهای افزودنی در ماژول export/enrichment است. تفاوت فرزند لیست Arrow <code>item/element</code> بعد از round-trip Parquet با type/nullability mismatch یکسان نیست؛ schema منطقی و version کنترل می‌شوند.</p>
+</section>
+
+<section id="caida">
+<h2>۴. CAIDA baseline واقعی</h2>
+<p>snapshot <code>20240401.as-rel.txt.bz2</code> با manifest خام، size، SHA-256 و compression تأیید شد. comments/blank حذف منطقی، malformed گزارش، duplicate بررسی و conflict موجب توقف publication است. جهت provider/customer رابطهٔ <code>-1</code> در asn1/asn2 باقی است؛ key نرمال جداست.</p>
+<table><tr><th>معیار</th><th>نتیجه</th></tr><tr><td>valid rows / unique edges</td><td>495,601</td></tr><tr><td>comments/blank</td><td>175</td></tr><tr><td>malformed / duplicate / conflict</td><td>0 / 0 / 0</td></tr><tr><td>relationship 0 / -1</td><td>340,267 / 155,334</td></tr><tr><td>baseline bytes</td><td>3,765,026</td></tr></table>
+<pre>data/processed/caida-baseline-real/2024-04-15/
+  baseline_edges.parquet
+  dataset_manifest.json
+  publication_status.json
+
+raw SHA256: 090d56b56d16cd82cf76976503b627a8fa7024bcbc0b57fecfc8bd9e04679c2d
+baseline: d228dea0b78dfb9c12f93681f45979076c71d8e8960eaa2935ee56819398efff</pre>
+<p>schema: <code>snapshot_date, asn1, asn2, asn_low, asn_high, relationship, source, source_file, source_sha256</code>. Parquet readability، unique keys، نبود self-link، supported relationship و تقدم snapshot بر update تأیید شد. publication COMPLETE است؛ generic monitor موفقیت را COMPLETED می‌نامد.</p>
+</section>
+
+<section id="rib">
+<h2>۵. RIB کامل فشرده؛ نتیجه و ممیزی</h2>
+<p>run ID ثابت <code>rrc00-2024-04-15-rib-compact-full-v1</code> فایل verified cached <code>bview.20240415.0000.gz</code> را نامحدود تا پایان stream پردازش کرد. batch=10,000؛ آخرین batch=1,005؛ کل batch commitشده=5,500.</p>
+<table><tr><th>معیار</th><th>نتیجه</th></tr><tr><td>کل عناصر BGPKIT</td><td>54,991,005</td></tr><tr><td>IPv4 / IPv6 filtered</td><td>46,562,870 / 8,428,135</td></tr><tr><td>accepted / rejected</td><td>45,593,230 / 969,640</td></tr><tr><td>rejection reasons</td><td>private:945,551؛ AS-set:12,226؛ loop:11,859؛ reserved:4</td></tr><tr><td>compact edges</td><td>214,061 rows؛ 1,670,192 bytes</td></tr><tr><td>distinct paths</td><td>5,392,244 rows؛ 312,397,984 bytes</td></tr><tr><td>rejection examples</td><td>304 rows؛ 6,955 bytes؛ حداکثر 100 برای هر دلیل</td></tr><tr><td>مجموع Parquet / edge observation sum</td><td>314,075,131 bytes / 152,846,444</td></tr></table>
+<p>edge aggregate کلید نرمال، observation_count، دو جهت، unique_peer_count و origin_adjacent_count دارد. partهای میانی peer set برای شمارش یکتای دقیق داشتند؛ خروجی نهایی فقط count دارد. distinct path با sequence ID شامل as_path، origin، observation_count و یک مثال prefix/peer است؛ تمام مشاهده‌های واقعی ذخیره نشده‌اند.</p>
+<pre>data/processed/rib-compact-full/2024-04-15/
+rrc00-2024-04-15-rib-compact-full-v1/
+  rib_compact/{edges.parquet,paths.parquet,rejections.parquet}
+  rib_compact/{dataset_manifest.json,quality_report.json,_compact.json}
+  final_audit_report.md
+
+raw size: 424,735,236 bytes
+raw SHA256: 722e56db9ef37f690f25ae4d97702eb92978f6b4da973a04a850418e68745be0</pre>
+<p>ممیزی <b>PASS WITH WARNINGS</b>: checksumها، arithmetic و uniqueness معتبر؛ prohibited ASN صفر؛ path observation sum برابر accepted؛ بازسازی وزنی همهٔ edge count/direction/origin adjacency بدون اختلاف. EOF از درخواست نامحدود، خروج iterator، batch کوتاه، merge transition و offset یکسان اثبات اجرایی دارد؛ decode مستقل دوم انجام نشد.</p>
+<p>زمان دیواری با downtime/replay حدود ۴h۵۲m؛ میانگین کل ۳٬۱۳۲ عنصر/s؛ peak RSS ثبت‌شده ۸۲۴٫۸۸ MiB؛ spill ثبت‌شده صفر؛ حداقل فضای آزاد sampled حدود ۳۳٫۶ GiB. این معیارها sampled هستند و instrumentation پیوستهٔ همهٔ منابع نداریم. detailed RIB routes/edge occurrences/MRT intermediate برای این run وجود ندارند.</p>
+</section>
+
+<section id="resume">
+<h2>۶. مانیتورینگ، checkpoint، خطا و cleanup</h2>
+<h3>مانیتور سبک</h3>
+<p>Rich و psutil یک نمایش با run/stage/source، processed، rate، accepted/rejected، global committed batch/offset، RSS، RAM، disk و elapsed فراهم می‌کنند. درصد/ETA فقط وقتی total معلوم است. خرابی مانیتور نباید data processing را fail کند. <code>events.jsonl</code> append-only رویداد مهم و <code>run_status.json</code> snapshot اتمی است؛ برای هر MRT element log نداریم. display حداکثر یک بار/s؛ status عادی هر پنج ثانیه، با commit/نتیجهٔ نهایی فوری است.</p>
+<h3>دنبالهٔ commit و resume</h3>
+<pre>part.tmp → close / validate / fsync → atomic rename
+→ atomic checkpoint update → commit monitoring event
+
+ledger per source:
+source path+SHA256; config/schema fingerprint; batch size;
+committed batch+offset; parts(path,rows,size,SHA256); status</pre>
+<p>resume source/config/schema و part hashes را validate می‌کند؛ decoder از ابتدا restart و committed elements قبل از transformation skip می‌شوند. replay target صریح نمایش داده می‌شود و replay speed processing throughput نیست. damaged part، تغییر config/source یا offset ناسازگار fail closed است. Ctrl+C committed work را حفظ می‌کند و dataset ناقص publish نمی‌شود.</p>
+<table><tr><th>شکست واقعی UTC</th><th>observed / durable offset</th><th>محل</th></tr><tr><td>2026-11-29 18:17:51</td><td>14,850,000 / 14,840,000</td><td>Path.replace checkpoint temp → final</td></tr><tr><td>2026-11-29 18:39:42</td><td>15,470,000 / 15,460,000</td><td>همان WinError 5؛ resume نهایی پس از hardening</td></tr></table>
+<p>علت قطعی «access denied هنگام atomic rename» است؛ lock-holder دقیق از log معلوم نیست و به watcher/antivirus نسبت داده نشده. writer موازی مشاهده نشد. hardening شامل unique temp هم‌پوشه، flush/fsync/close، lock per path، retry فقط برای Windows 5/32/33، exponential backoff+jitter با بودجهٔ حدود پنج ثانیه و JSON readback است. readerهای همین پردازه نیز همان lock را دارند. lock چندپردازه وجود ندارد؛ دو worker روی یک run ممنوع است.</p>
+<p>در شکست دائمی، checkpoint قبلی حذف/ truncate نمی‌شود؛ قطعات باقی و failure با path/error code ثبت می‌شود، با فایل failure مستقل best-effort. unknown temp متعلق به writer دیگر blindly پاک نمی‌شود.</p>
+<h3>پاک‌سازی پس از موفقیت</h3>
+<p>compact RIB cleanup فقط پس از validation، manifest/quality، publication و completed summary است. raw، final data، manifests، events/status و summary حفظ می‌شوند؛ failure/cancel/low disk parts را نگه می‌دارد. cleanup failure warning است نه ابطال خروجی صحیح. RIB کامل اکنون staging/spill صفر دارد. retryهای تاریخی بازیابی‌شده و timestamp دقیق حذف تک‌فایل‌ها ثبت نشده‌اند. counter آخر merge ممکن است صفر/تاریخی باشد؛ total را از completed report و durable offset بخوانید.</p>
+</section>
+
+<section id="updates">
+<h2>۷. شش update واقعی؛ پایان بازه exclusive</h2>
+<p>00:00 با raw و outputs قبلاً validated دوباره parse نشد. پنج فایل بعدی cache معتبر داشتند و بدون download مجدد مستقل با source checkpoint پردازش شدند. زمان، prefix، peer ASN/IP، collector، full path، source، IDs، directed edge و hop حفظ شده‌اند.</p>
+<table><tr><th>فایل 20240415</th><th>عناصر</th><th>عمل</th></tr><tr><td>0000.gz</td><td>441,125</td><td>reuse</td></tr><tr><td>0005.gz</td><td>412,525</td><td>COMPLETE</td></tr><tr><td>0010.gz</td><td>445,295</td><td>COMPLETE</td></tr><tr><td>0015.gz</td><td>372,208</td><td>COMPLETE</td></tr><tr><td>0020.gz</td><td>364,794</td><td>COMPLETE</td></tr><tr><td>0025.gz</td><td>293,105</td><td>COMPLETE</td></tr><tr><th>جمع / coverage</th><th>2,329,052</th><th>6 expected / present / covered</th></tr></table>
+<p>combined detailed datasets شامل <b>۹۵۶٬۸۸۲ route</b>، <b>۲٬۹۳۶٬۸۸۱ edge occurrence</b> و <b>۱۰٬۳۵۶ unique edge</b> هستند. partitionها با <code>_dataset.json</code> منتشر می‌شوند؛ فقط partهای فهرست‌شده خوانده می‌شوند، نه unlisted/temp/glob. quality queryها نیز به published parts محدود شده‌اند.</p>
+<pre>data/interim/real-30m-v1/2024-04-15/
+  updates.20240415.0005.gz/ ... through 0025.gz/
+    source_batches/ + routes_clean/ + observed_edges/
+  combined/routes_clean/
+  combined/observed_edges/
+  combined/stage_state.json</pre>
+<p>پس از تکمیل parsing، اجرای اولیهٔ candidate با formula محافظه‌کارانهٔ disk guard متوقف شد. این توقف دادهٔ update را خراب نکرد؛ با طراحی candidate جدید همان داده‌های retained بدون reparse/recombine استفاده شدند.</p>
+</section>
+
+<section id="candidate">
+<h2>۸. known topology و candidate two-pass</h2>
+<p>candidate فقط update edge غایب از هر دو CAIDA و compact RIB است. حالت قدیمی CAIDA-only برای سازگاری باقی است؛ with-rib/two-pass explicit هستند و evidence باید update-only و دارای route متناظر باشد. provenance table جدا schema candidate قدیمی را نمی‌شکند.</p>
+<table><tr><th>توپولوژی</th><th>count</th></tr><tr><td>CAIDA / RIB</td><td>495,601 / 214,061</td></tr><tr><td>overlap</td><td>210,219</td></tr><tr><td>CAIDA-only / RIB-only</td><td>285,382 / 3,842</td></tr><tr><td>union / duplicate keys</td><td>499,443 / 0</td></tr></table>
+<p>known_topology شامل flags دو منبع و rib_observation_count، دو direction، rib_unique_peer_count و rib_origin_adjacent_count است. overlap هر دو flag را دارد؛ CAIDA-only metricهای RIB صفر/false دارد.</p>
+<h3>اصلاح disk planning بدون کاهش reserve</h3>
+<pre>old required bytes = 8GiB + 4GiB
+  + int(2,936,881 * (180.932349 + 4096) * 2) + 64MiB
+  = 38,073,693,462
+
+new estimate = 8GiB + max(64MiB,
+  4*estimated_candidate_output + max(16MiB,4*largest_input_part))
+30-minute estimate = 8,657,043,456 bytes
+
+pass 1: unique normalized update keys − known topology → resumable keys
+pass 2: matching update occurrences → matching routes → evidence parts
+        → aggregate/thresholds → validate → publish COMPLETE → cleanup</pre>
+<p>قدیمی تمام spill cap و allowance دوبل برای همهٔ occurrenceها را unconditional حساب می‌کرد. جدید از actual compressed input bytes و one-update scaling استفاده می‌کند؛ تخمین تضمین آینده نیست. DuckDB: 512MB، threads=1، hard spill cap=4GB با quota کمتر در صورت نیاز برای حفظ reserve/headroom؛ checks قبل از part و batch export. full occurrence temp dataset ساخته نمی‌شود؛ فقط keys، matched evidence parts و aggregate key-sized.</p>
+<table><tr><th>معیار</th><th>یک update</th><th>۳۰ دقیقه</th></tr><tr><td>candidates / evidence</td><td>66 / 720</td><td>187 / 6,730</td></tr><tr><td>origin-adjacent / bidirectional</td><td>25 / 0</td><td>72 / 0</td></tr><tr><td>multi-peer / multi-prefix</td><td>13 / 22</td><td>38 / 90</td></tr><tr><td>extra duplicate rows / groups</td><td>12 / 10</td><td>214 / 199</td></tr><tr><td>one / multiple intervals</td><td>تک فایل</td><td>120 / 67</td></tr></table>
+<p>two-pass روی یک update با خروجی canonical <b>exact multiset equality</b> داشت؛ همهٔ تکرارها حفظ شدند. اجرای ۳۰ دقیقه ۳۳۰٫۷۹s، peak RAM 173.75MiB، peak sampled temp 5,577,253 bytes، keys 1,799 bytes و spill ثبت‌شده صفر داشت. حداقل free disk ثبت‌شده 38,148,841,472 bytes بود. evidence-only staging peak جدا ثبت نشد. stage/keys/spill پس از success پاک شد؛ published evidence parts باقی‌اند.</p>
+</section>
+
+<section id="export">
+<h2>۹. DFOH-style export و حفظ multiplicity</h2>
+<p>خروجی جدا از canonical candidates ساخته شد: ۱۸۷ candidate و ۶٬۷۳۰ evidence. candidate شامل normalized edge، first/last، observation و distinct path/prefix/peer/source counts، interval count، directions، origin adjacency، topology dates/fingerprints و membership=false در تاریخچه است. evidence جهت، hop، زمان/interval، prefix، peer ASN/IP، collector، origin، full path، IDs و source دارد.</p>
+<p>recurrence: <code>one_interval</code> برای ۱۲۰ و <code>repeated_within_30m</code> برای ۶۷ نامزد؛ interval distribution: 1→120، 2→31، 3→12، 4→6، 5→3، 6→15. این ارزیابی فقط داخل نیم‌ساعت است؛ <code>classification_status=not_evaluated</code> در همهٔ ردیف‌ها باقی است.</p>
+<h3>peer IP، duplicate و هویت مشاهده</h3>
+<p>جهت و peer IP برای ۶٬۷۳۰/۶٬۷۳۰ مشاهده از detailed source بازیابی شد. ۲۰ observation ID چند IP داشتند. exporter multiset دقیق IPهای source route را per hop حفظ می‌کند؛ join دکارتی یا collapse به یک IP نمی‌کند. ترتیب/هویت یک کپی indistinguishable canonical قابل اثبات نیست.</p>
+<p>canonical evidence تعداد ۲۱۴ extra duplicate در ۱۹۹ گروه داشت. بعد از IP recovery، ۱۹۴ extra duplicate در ۱۸۰ گروه وجود دارد چون IP واقعی بعضی کپی‌های قبلاً یکسان را متمایز کرده؛ <b>هیچ ردیفی حذف نشده</b>. projection روی canonical fields exact multiset-equal و row count همان ۶٬۷۳۰ است. actual nullهای export پایه صفر است، اما nullable source fields در schema حفظ شده‌اند.</p>
+<pre>data/processed/candidates-two-pass-real-30m-v1/dfoh-export-v1/
+  dfoh_new_edges.parquet               # 187 rows / 12,208 bytes
+  dfoh_new_edge_evidence.parquet       # 6,730 rows / 332,345 bytes
+  dfoh_export_manifest.json
+  dfoh_30m_export_audit.md</pre>
+<p>timestampها و supportها از evidence recompute شدند؛ hop/origin/normalization درست، candidate غایب از topology و duplicate key صفر است. «DFOH-style» یعنی handoff ساختاریافته، نه انطباق تضمینی با API/schema یک نسخهٔ خارجی DFOH یا بازتولید دقت مقاله.</p>
+</section>
+
+<section id="cones">
+<h2>۱۰. customer cones و شاخهٔ مستقل غنی‌سازی</h2>
+<p>منبع matching <code>20240401.ppdc-ases.txt.bz2</code> و header واقعی <code># inferred clique:</code> / <code># total size: 76644</code> بررسی شد. row: provider ASN سپس membership ASNs. ۷۶٬۶۴۴ ASN یکتا، ۳۴۳٬۲۷۷ bytes Parquet، malformed/duplicate/private/reserved/empty واقعی صفر. cone size: min=1، median=1، p95=6، max=54,178.</p>
+<p>تمام providerها به‌صورت صریح در membership خود آمده‌اند: stored size self-inclusive است. effective=<code>max(stored−1,0)</code>؛ missing ASN null است نه صفر. parser یک membership set برای یک row و provider set محدود نگه می‌دارد؛ کل membership persist نمی‌شود.</p>
+<pre>data/processed/customer-cones/2024-04-01/
+  customer_cones.parquet + dataset_manifest.json + quality_report.json
+
+dfoh-export-v1/customer-cone-enriched-v1/
+  dfoh_new_edges_customer_cones.parquet
+  dfoh_new_edge_evidence_customer_cones.parquet
+  customer_cone_enrichment_manifest.json
+  customer_cone_enrichment_audit.md</pre>
+<p>این شاخه ۱۸۷/۶٬۷۳۰ و همهٔ ۱۹۴ duplicate پایه را حفظ می‌کند. endpointها stored/effective، DOUBLE ratio و اختلاف مطلق effective دارند. ratio=<code>max(effective+1)/min(effective+1)</code>؛ missing هر طرف نتیجه را null می‌کند. evidence برای peer/origin/left/right اندازه و دو لیست aligned مسیر دارد: nullable uint32 size و found flag.</p>
+<table><tr><th>lookup coverage</th><th>found / total</th></tr><tr><td>candidate endpoints</td><td>323 / 374</td></tr><tr><td>peer / origin</td><td>6,730/6,730 ؛ 6,727/6,730</td></tr><tr><td>left / right</td><td>6,619/6,730 ؛ 4,459/6,730</td></tr><tr><td>path-AS positions</td><td>28,562 / 31,636</td></tr></table>
+<p>۱۳۷ pair هر دو endpoint، ۴۹ یکی و یک pair هیچ‌کدام را دارد. ۸ ASN missing، از جمله 55818 و 57463. counts occurrence/role-weighted هستند. cone output در enrichment PeeringDB ادغام نشده و candidate canonical را تغییر نداده است.</p>
+</section>
+
+<section id="pdb">
+<h2>۱۱. PeeringDB تاریخی و gate جلوگیری از leakage</h2>
+<p>آرشیو واقعی <a href="https://data.caida.org/datasets/peeringdb-v2/2024/04/">CAIDA PeeringDB v2 April 2024</a> و endpoint/object keyها پیش از parser inspect شد؛ live API استفاده نشد. endpointهای موردنیاز <code>net, netixlan, netfac, ix, ixlan, fac</code> با ijson از <code>endpoint.data</code> stream می‌شوند؛ JSON کامل decodeشدهٔ دوم روی دیسک نداریم.</p>
+<table><tr><th>filename date</th><th>internal generation</th><th>تصمیم</th></tr><tr><td>April 15</td><td>پس از پنجرهٔ observation</td><td>حفظ مستقل historical snapshot؛ sensitivity only</td></tr><tr><td>April 14</td><td>April 15 حدود 04:15–04:52 UTC</td><td>ineligible؛ raw verified حفظ شد، pre-observation publish نشد</td></tr><tr><td>April 13</td><td>April 14 04:15:46–04:51:21 UTC</td><td>نزدیک‌ترین روز پیشین eligible</td></tr></table>
+<p>parser timestamp لازم endpointها و همهٔ generation timestampهای موجود را با cutoff دقیق <code>2024-04-15T00:00:00Z</code> مقایسه می‌کند. مساوی/late/missing/wrong cutoff رد می‌شود. catalog timestamp را parse می‌کند، نه compare رشته‌ای. هیچ April 15 dataset/view جایگزین نشد.</p>
+<table><tr><th>table</th><th>April 15 rows</th><th>eligible April 13 rows</th></tr><tr><td>networks</td><td>30,090</td><td>30,071</td></tr><tr><td>network_ix</td><td>53,829</td><td>53,813</td></tr><tr><td>network_facility</td><td>49,460</td><td>49,413</td></tr><tr><td>exchanges</td><td>1,183</td><td>1,183</td></tr><tr><td>facilities</td><td>5,368</td><td>5,367</td></tr></table>
+<p>source IDs و membership IDs دقیق حفظ شدند؛ private/reserved/malformed ASN رد و duplicates/orphans گزارش می‌شوند. net object کشور ندارد و network country null می‌ماند؛ از org/name استنتاج نشده است. April 15 یک membership به network مفقود دارد که گزارش/حفظ شد؛ snapshot eligible orphan گزارش‌شده ندارد.</p>
+<pre>data/processed/peeringdb/2024-04-15/ # original historical publication, preserved
+data/processed/peeringdb/2024-04-13/ # pre-observation COMPLETE
+  peeringdb_networks.parquet
+  peeringdb_network_ix.parquet
+  peeringdb_network_facility.parquet
+  peeringdb_exchanges.parquet
+  peeringdb_facilities.parquet
+  dataset_manifest.json / quality_report.json
+  comparison_with_2024-04-15.json / preobservation_audit.md
+
+eligible source size: 89,545,810 bytes
+SHA256: 05e5dd549b1d8cae6f7b23562b4fe3fa10b938eefe0dca7dd3259f0538ccc50a</pre>
+<p>فایل کامل با MD5 ناشر و SHA-256 تأیید شد. دریافت range به‌علت DNS/connection failure resume شد؛ برای یک فایل worker موازی شروع نشد. metadata AUA/citation و snapshot date در manifest خام باقی است؛ checksum مجوز بازتوزیع نیست.</p>
+<p>تغییر April 13→15: network ASN +21/−2؛ logical IX membership +49/−39؛ facility membership +61/−14؛ exchanges بدون add/remove با یک record change؛ facilities +2/−1 و ۶ change. این تغییرهای منبع، ۲ endpoint ASN در ۳ pair و ۷ path ASN در ۱۶۵ evidence row را درگیر می‌کنند؛ این معیار با تغییر ویژگی نهایی متفاوت است.</p>
+</section>
+
+<section id="pdb-export">
+<h2>۱۲. export مستقل PeeringDB و sensitivity</h2>
+<p>شاخهٔ <code>dfoh-export-v1/peeringdb-enriched-v1/</code> از export پایه و فقط April 13 eligible تغذیه می‌شود. ۱۸۷/۶٬۷۳۰ ردیف و ۱۹۴ duplicate در ۱۸۰ گروه حفظ است؛ cone branch با آن ترکیب نشده است.</p>
+<table><tr><th>addition</th><th>معنا</th></tr><tr><td>presence / policy</td><td>وجود network ASN و policy_general nullable؛ coverage both_found/one_missing/both_missing</td></tr><tr><td>shared IX / facility</td><td>اشتراک دقیق source ID و list/count، نه نام مشابه</td></tr><tr><td>same geography</td><td>اشتراک presence-location sets؛ trim/case-insensitive؛ بدون geocode، fuzzy match یا حدس network country</td></tr><tr><td>evidence</td><td>peer/origin/left/right presence و policy، pair shared count و boolean list aligned با as_path</td></tr></table>
+<p>missing endpoint با found endpoint دارای empty membership متفاوت است: missing → presence false، shared ID list خالی ولی count/policy/unknown geography null. found empty membership → shared-ID count معلوم صفر. geography فاقد داده false/zero مصنوعی نمی‌شود. همهٔ statusهای retained membership با exact ID set استفاده می‌شوند؛ operational شرط پنهانی نیست. dangling references برای feature lookup حذف و گزارش می‌شوند.</p>
+<table><tr><th>نتیجه</th><th>count</th></tr><tr><td>both / one / neither endpoint coverage</td><td>170 / 15 / 2</td></tr><tr><td>endpoint / peer / origin found</td><td>355/374 ؛ 6,645/6,730 ؛ 5,575/6,730</td></tr><tr><td>left / right / path positions found</td><td>6,625/6,730 ؛ 6,347/6,730 ؛ 30,093/31,636</td></tr><tr><td>shared IX / facility candidates</td><td>145 / 72</td></tr><tr><td>same IX country / city</td><td>155 / 149</td></tr><tr><td>same facility country / city</td><td>87 / 83</td></tr><tr><td>missing distinct ASNs</td><td>101؛ full list/frequency در audit/manifest</td></tr></table>
+<p>independent ID intersections، count/list agreement، coverage و alignment تمام pathها validate شد. sensitivity نسبت به April 15: <b>۰ candidate feature differences</b> و <b>۰ evidence endpoint/path-presence differences</b>. بااین‌حال source record changes وجود دارند: AS6461 در rename دو facility و AS20473 در membership اضافهٔ IXP از قبل موجود دخیل‌اند؛ set/feature pair تغییر نکرد. AS20485، AS45722 و AS327708 تغییرهای membership/location قابل گزارش دارند، اما این به‌معنی تغییر تمام candidateها یا label نیست.</p>
+<pre>peeringdb-enriched-v1/
+  dfoh_new_edges_peeringdb.parquet          # 187 / 20,873 bytes
+  dfoh_new_edge_evidence_peeringdb.parquet  # 6,730 / 386,944 bytes
+  peeringdb_enrichment_manifest.json
+  peeringdb_enrichment_audit.md
+  peeringdb_sensitivity.json</pre>
+</section>
+
+<section id="catalog">
+<h2>۱۳. catalog قابل‌انتقال؛ view نه import داده</h2>
+<p><code>data/dfoh_prototype.duckdb</code> در زمان بازبینی ۲۶ view داده و سه view metadata دارد؛ physical table صفر. فایل‌های .db قبلی mypy، SQLite cache بودند، نه database دادهٔ پروژه. Parquetها داخل DuckDB کپی نشده‌اند.</p>
+<table><tr><th>view group</th><th>counts</th></tr><tr><td>caida_baseline / rib_edges / rib_paths / rib_rejection_examples</td><td>495,601 / 214,061 / 5,392,244 / 304</td></tr><tr><td>known_topology / update_routes_30m / update_edges_30m</td><td>499,443 / 956,882 / 2,936,881</td></tr><tr><td>new_edge_candidates_30m / candidate_evidence_30m</td><td>187 / 6,730</td></tr><tr><td>dfoh_new_edges_30m / dfoh_new_edge_evidence_30m</td><td>187 / 6,730</td></tr><tr><td>customer_cones و دو *_customer_cones</td><td>76,644 و 187/6,730</td></tr><tr><td>پنج peeringdb_* و پنج peeringdb_*_preobservation</td><td>جدول بخش ۱۱؛ هر snapshot جدا</td></tr><tr><td>دو *_peeringdb export view</td><td>187 / 6,730</td></tr><tr><td>metadata views</td><td>dataset_inventory، dataset_lineage، dataset_quality</td></tr></table>
+<p>inventory دارای source type، path، schema version، row count، byte size، SHA/digest، date window و publication status است؛ lineage parents/manifests را نگه می‌دارد. quality validation scope را بیان می‌کند، نه verdict حمله.</p>
+<p>stored paths، POSIX-style و نسبی به catalog directory هستند؛ helper <code>file_search_path</code> اتصال را تنظیم می‌کند تا cwd متفاوت کار کند. DuckDB مستقیم خودکار database-relative نیست. catalog را با <b>تمام referenced Parquet و manifests و layout</b> منتقل کنید؛ DuckDB file به‌تنهایی data ندارد. fixture relocation و query واقعی از cwd دیگر پاس شده؛ Linux محلی اجرا نشده است.</p>
+<pre>dfoh --root /path/to/checkout catalog validate --catalog data/dfoh_prototype.duckdb
+dfoh --root /path/to/checkout catalog query --catalog data/dfoh_prototype.duckdb \
+  --sql "SELECT dataset_name,row_count FROM dataset_inventory ORDER BY dataset_name"
+
+-- 1) Strongest RIB edges
+SELECT * FROM rib_edges ORDER BY observation_count DESC LIMIT 10;
+-- 2) Long/frequent paths
+SELECT as_path,origin_asn,observation_count FROM rib_paths
+ORDER BY len(as_path) DESC,observation_count DESC LIMIT 10;
+-- 3) Recurrent candidates, NOT attacks
+SELECT * FROM dfoh_new_edges_30m WHERE recurrence_status='repeated_within_30m';
+-- 4) Origin-adjacent evidence
+SELECT * FROM dfoh_new_edge_evidence_30m WHERE candidate_at_origin LIMIT 10;
+-- 5) Selected normalized edge (substitute actual ASNs)
+SELECT * FROM dfoh_new_edge_evidence_30m
+WHERE asn_low=123 AND asn_high=456 ORDER BY event_time;</pre>
+<p>build بدون recipe layout core را می‌شناسد؛ برای dataset/date/layout سفارشی یا بازسازی همهٔ enrichment viewها از <code>--spec</code> JSON استفاده شود. recipe pathها نسبت به recipe‌اند؛ build از COMPLETE manifests hash/count می‌گیرد، existing catalog را overwrite نمی‌کند و unlisted parts را نمی‌خواند. validate/query read-only هستند.</p>
+</section>
+
+<section id="inventory">
+<h2>۱۴. نقشهٔ خروجی‌ها و auditها</h2>
+<pre>data/raw/
+  caida/2024-04-01/                 # relationships + cones + manifest
+  ripe-ris/rrc00/2024-04-15/        # verified bview + six updates
+  peeringdb/2024-04-{13,14,15}/     # April 14 raw retained, ineligible
+
+data/interim/
+  real-one-update/2024-04-15/      # preserved detailed legacy files
+  real-30m-v1/2024-04-15/
+    updates.*/source_batches/      # independent ledgers and parts
+    combined/{routes_clean,observed_edges}/
+    combined/stage_state.json
+  rib-compact-full/.../rib_compact/ # completed.json + request; parts cleaned
+
+data/processed/
+  caida-baseline-real/2024-04-15/
+  rib-compact-full/2024-04-15/rrc00-2024-04-15-rib-compact-full-v1/
+  candidates-with-rib-real-one-update-v1/
+  candidates-two-pass-one-update-validation-v1/
+  candidates-two-pass-real-30m-v1/
+    new_link_candidates.parquet
+    candidate_paths/               # only manifest-listed parts
+    known_topology.parquet
+    candidate_manifest.json / known_topology.manifest.json
+    candidate_30m_audit.md
+    dfoh-export-v1/
+      dfoh_export_manifest.json / dfoh_30m_export_audit.md
+      customer-cone-enriched-v1/
+      peeringdb-enriched-v1/
+  customer-cones/2024-04-01/
+  peeringdb/2024-04-13/             # preobservation + comparison report
+  peeringdb/2024-04-15/             # preserved historical snapshot
+
+data/dfoh_prototype.duckdb         # generated local catalog; Git-ignored</pre>
+<p>manifestها هنوز یک format همگن ندارند: outputs/datasets و statusهای COMPLETE/COMPLETED تفاوت دارند؛ handoff قدیمی candidate status صریح نداشت، ولی marker two-pass و exportهای جدید دارند. timestamp تولید فایل با snapshot date فرق دارد. atomicity عمدتاً per-file به‌همراه manifest آخر است، نه transaction کل پوشه. مرجع دقیق hash/size و هر limitation، manifest و audit همان شاخه است.</p>
+</section>
+
+<section id="portability">
+<h2>۱۵. نصب، تنظیمات پویا و تحویل GitHub</h2>
+<p>مرجع شروع: <a href="docs/TEAM_HANDOFF.md">TEAM_HANDOFF.md</a> و <a href="README.md">README.md</a>. Python 64-bit نسخهٔ 3.11+ هدف است؛ محیط مشاهده‌شده Windows / Python 3.12.3 بوده. هیچ username/drive توسعه‌دهنده در code/config/script عملیاتی پیدا نشد.</p>
+<pre>python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -e ".[dev,bgpkit]"
+python -m pip check
+
+# --root is GLOBAL, before the subcommand
+dfoh --root /path/to/checkout config validate --config configs/default.yaml
+# Alternative: DFOH_ROOT environment variable
+
+python -m pytest -q
+python -m ruff check .
+python -m mypy src/dfoh
+python -m compileall -q src scripts tests
+git diff --check</pre>
+<p>runtime dependencies: PyYAML، Pydantic، requests، PyArrow، DuckDB، Typer، tzdata، Rich، psutil، ijson. BGPKIT Python optional extra و CLI جایگزین است؛ برای offline tests/catalog به decoder واقعی نیاز نیست. requirements و pyproject تطابق دارند؛ wheel قابل نصب ساخته و source-only بودن کنترل شد. lock چندسیستمی کامل هنوز تهیه نشده است.</p>
+<ul>
+<li>workspace از <code>--root</code> یا <code>DFOH_ROOT</code> صریح است؛ بدون آن cwd semantics قدیمی حفظ می‌شود. Python: <code>load_config(path, root=workspace)</code>.</li>
+<li>YAML duplicate keys و non-mapping رد می‌شوند. <code>config validate</code> side-effect-free شده و log/data تولید نمی‌کند.</li>
+<li>legacy absolute provenance حذف/بازنویسی نشده؛ export reader با suffix دقیق data در bundle قابل جابه‌جایی و کنترل hash کار می‌کند، نه basename search مبهم.</li>
+<li>checkpoint ناتمام legacy workspace-bound است؛ تغییر root/config ممکن است fingerprint را invalid کند. این محدودیت fail-closed است و با portable catalog تناقض ندارد.</li>
+<li>run_real_30m script ورودی config/output/reuse/baseline/RIB صریح می‌خواهد؛ comparison script تاریخ/ورودی/output صریح دارد؛ overwrite نتایج ممنوع است.</li>
+<li>CI برای Windows/Linux و Python 3.11/3.12 اضافه شده، اما remote CI هنوز در این محیط مشاهده نشده است. PowerShell watcher ابزار اختیاری Windows است.</li>
+</ul>
+<table><tr><th>config</th><th>دامنه</th></tr><tr><td>default.yaml</td><td>نمونهٔ روز کامل؛ run واقعی می‌تواند download آغاز کند</td></tr><tr><td>real-one-update.yaml</td><td>بازهٔ پنج‌دقیقه‌ای و layout آزمایش اول</td></tr><tr><td>smoke-30m.yaml / real-30m.yaml</td><td>scopeهای متفاوت کوتاه/بازآفرینی؛ تاریخچهٔ نتایج دارند، زائد فرض نشدند</td></tr><tr><td>rib-compact-full.yaml</td><td>run ثابت کامل RIB؛ completed job دوباره اجرا نشود</td></tr><tr><td>caida-baseline-real.yaml</td><td>normalization فقط CAIDA در خروجی مستقل</td></tr></table>
+<h3>قواعد push و حفظ داده</h3>
+<p>کد، tests، configs، scripts، docs، CI، dependency files و fixture مصنوعی کوچک باید review/commit شوند. ماژول‌های جدید زیادی هنوز untracked هستند؛ push فقط index قدیمی قابلیت‌ها را منتقل نمی‌کند. raw/interim/processed، catalog تولیدی، caches، venv و secrets وارد Git نشوند. ignore کردن داده به معنی حذف نیست؛ از <code>git add -f data</code> یا cleanup کور خودداری شود.</p>
+<p><code>.gitattributes</code> line ending مشترک Windows/Linux را تعریف می‌کند. PDF قدیمی این سند به درخواست مالک حذف شد؛ این HTML منبع به‌روز و قابل‌ویرایش است. license پروژه را مالک باید انتخاب کند؛ مجوز کد با CAIDA AUA/citation متفاوت است. public repository به‌تنهایی مجوز بازتوزیع داده یا استفادهٔ بدون محدودیت ایجاد نمی‌کند.</p>
+</section>
+
+<section id="validation">
+<h2>۱۶. آزمون‌ها و شواهد تحویل</h2>
+<table><tr><th>آخرین بازبینی کد</th><th>نتیجهٔ ثبت‌شده</th></tr><tr><td>pytest کامل آفلاین</td><td>207 passed؛ 6 real_mrt deselected؛ حدود 283s</td></tr><tr><td>focused نهایی portability/checkpoint/catalog</td><td>14 passed پس از fixture اصلاح‌شدهٔ cross-platform</td></tr><tr><td>Ruff / mypy</td><td>PASS / PASS؛ 39 source modules</td></tr><tr><td>compileall / AST / pip check</td><td>PASS؛ 76 Python files parse شدند؛ dependency conflict صفر</td></tr><tr><td>wheel / shipped configs</td><td>build موفق و source-only؛ شش YAML معتبر</td></tr><tr><td>GitHub/Linux matrix واقعی</td><td>workflow موجود، اجرای remote/local Linux ادعا نشده</td></tr><tr><td>حفظ نتایج</td><td>1,569 فایل قبلی باقی؛ صفر حذف. فقط یک pipeline.log در تست اولیه append شد</td></tr></table>
+<p>full-run آخر coverage اندازه‌گیری نکرد؛ عدد تاریخی ۹۳٪ متعلق به مرحلهٔ قبلی است و نباید coverage فعلی معرفی شود. اعداد بالا از بازبینی ثبت‌شده‌اند؛ صرف تولید این HTML تست یا data processing دوباره اجرا نمی‌کند. raw/Parquet/manifest/checkpoint/catalog در پاک‌سازی کد جایگزین/حذف نشدند.</p>
+<h3>سناریوهای رگرسیون مهم</h3>
+<ul><li>schema/version/null، یکتایی در row groupهای مختلف، apostrophe path، شکست fsync/validation و حفظ فایل سالم قبلی.</li>
+<li>۲۵ batch مصنوعی برای interrupt/resume، hash/mtime قطعات، transformation فقط batchهای باقی و برابری دقیق نتیجه.</li>
+<li>transient/persistent Windows 5/32/33، serialized writer، valid JSON readers و قفل reader/writer مشترک درون‌پردازه‌ای.</li>
+<li>cleanup فقط success، failure/cancel/low disk/manifest failure و warning cleanup؛ completed resume بدون parse.</li>
+<li>CAIDA/RIB union، legacy/partitioned updates، mixed-RIB rejection، دو-pass equality، threshold و checkpoint resume.</li>
+<li>peer-IP multiset، missing IP بدون جعل، duplicate preservation، support/timestamp recurrence و افزودن interval.</li>
+<li>cone policy/null/list و PeeringDB exact ID/geography/null، late/equal/missing timestamp و wrong cutoff rejection.</li>
+<li>catalog relocation، cwd دیگر، unlisted part، corrupted hash، workspace دارای فاصله و recipe سفارشی.</li></ul>
+<p>تست‌های عادی network را block می‌کنند و real MRT decoding opt-in است. موفقیت تست‌ها تضمین همهٔ آرشیوها، نسخه‌های package، قفل OS یا ظرفیت دیسک/شبکهٔ آینده نیست. این محدودیت به‌صراحت در تحویل بیان می‌شود.</p>
+</section>
+
+<section id="gaps">
+<h2>۱۷. آمادگی DFOH و فاصله‌های باقی‌مانده</h2>
+<table><tr><th>جزء</th><th>وضعیت</th><th>فاصلهٔ باز</th></tr><tr><td>new edges + full evidence</td><td>READY</td><td>یک collector و ۳۰ دقیقه؛ novelty جهانی نیست</td></tr><tr><td>direction / peer IP</td><td>DERIVED</td><td>از منبع واقعی؛ فردیت duplicate قبلاً indistinguishable قابل اختراع نیست</td></tr><tr><td>recurrence</td><td>داخل ۳۰ دقیقه ارزیابی شده</td><td>later days/intervals و longitudinal coverage غایب</td></tr><tr><td>cone / PeeringDB</td><td>COMPLETE در شاخه‌های جدا</td><td>missing metadata، snapshot convention و self-reporting؛ ترکیب شاخه‌ها انجام نشده</td></tr><tr><td>IRR/RADb / RPKI</td><td>NOT IMPLEMENTED</td><td>منبع تاریخی، cutoff، terms و schema باید مستقلاً پذیرفته شوند</td></tr><tr><td>AS relationship inference</td><td>NOT INFERRED</td><td>candidate از CAIDA غایب است؛ co-location یا policy برچسب رابطه نیست</td></tr><tr><td>ML / labels / original DFOH accuracy</td><td>NOT IMPLEMENTED</td><td>ground truth، feature contract، split زمانی و ارزیابی مستقل لازم است</td></tr><tr><td>synthetic attacks</td><td>schema/validator</td><td>generator و نتایج attacker/victim نداریم</td></tr><tr><td>production service / concurrency</td><td>prototype bounded</td><td>server/API/live service و multi-process locking نداریم</td></tr></table>
+<div class="warning">enriched output تغییر canonical یا نتیجهٔ حمله نیست. «همان کشور»، policy یا اشتراک facility از دادهٔ self-reported می‌آید و باید با missingness و زمان منبع تفسیر شود. مدل مقاله و decision pipeline اصلی DFOH در این پروژه تکمیل نشده است.</div>
+<p>بدهی‌های مهندسی باز: instrumentation کامل retry/temp/spill، code revision immutable در provenance، publication format یکنواخت‌تر، lockfile مناسب چندسیستم، اجرای واقعی CI و مجوز مشخص پروژه. DuckDB memory_limit همهٔ RSS Python را محدود نمی‌کند؛ sampled peak ثبت دقیق پیوسته نیست.</p>
+</section>
+
+<section id="next">
+<h2>۱۸. گام بعد و معیار پذیرش</h2>
+<ol><li><b>تحویل کد:</b> review تمام tracked/untracked، تعیین license، push آگاهانه و بررسی CI fresh clone. data/caches/catalog را force-add نکنید.</li>
+<li><b>تحویل داده:</b> bundle مجاز با layout، catalog، manifests و hashes، رعایت AUA/citation و notification publication. مصرف‌کننده ابتدا catalog validate و query نمونه اجرا کند.</li>
+<li><b>قبل از IRR:</b> منبع historical و format واقعی inspect شود؛ generation/validity باید قبل از observation cutoff باشد. نبود ورودی معتبر با current API یا مقدار حدسی جبران نشود.</li>
+<li><b>قرارداد ویژگی:</b> معنای member status، null، cone self و geography حفظ شود؛ lineage تا snapshot و observation traceable باشد.</li>
+<li><b>گسترش scope:</b> later updates/days فقط با درخواست جدا؛ سنجش recurrence بلندمدت، چند collector، labels و model evaluation مرحلهٔ مستقل‌اند.</li></ol>
+<h3>چک‌لیست فعلی</h3>
+<ul><li>✓ full compact RIB، CAIDA baseline و شش update واقعی با audit.</li><li>✓ known topology، bounded two-pass candidates و DFOH-style export.</li><li>✓ customer cone و leakage-safe PeeringDB با enrichment جدا.</li><li>✓ portable views-only catalog، root/recipe و آزمون همکاری.</li><li>✓ نتایج حفظ و code/docs/tests/CI آماده‌تر برای review.</li><li>☐ license، GitHub remote CI، IRR/RADb تاریخی، چندروزه و ارزیابی ML.</li></ul>
+<h3>منابع و شواهد</h3>
+<ul><li><a href="README.md">README.md</a>؛ <a href="docs/TEAM_HANDOFF.md">TEAM_HANDOFF.md</a>؛ <a href="src/dfoh/preprocessing/schemas.py">schema contracts</a>.</li>
+<li><a href="https://data.caida.org/datasets/as-relationships/serial-1/">CAIDA serial-1</a>؛ <a href="https://www.caida.org/catalog/datasets/peeringdb/">historical PeeringDB</a>؛ <a href="https://www.caida.org/about/legal/aua/caida_pub_aua.html">CAIDA public AUA</a>؛ <a href="https://data.ris.ripe.net/rrc00/">RIPE RIS RRC00</a>.</li>
+<li>auditهای داده: final_audit_report.md، candidate_30m_audit.md، dfoh_30m_export_audit.md، customer_cone_enrichment_audit.md، preobservation_audit.md و peeringdb_enrichment_audit.md؛ این‌ها همراه data bundle محلی‌اند و در clone صرف کد الزاماً وجود ندارند.</li></ul>
+</section>
+<footer><p><b>جمع‌بندی:</b> اکنون prototype داده‌ای واقعی، تاریخی، bounded و قابل ممیزی برای همکاری تیم‌ها داریم؛ نه صرفاً fixture و نه محصول تشخیص ربایش. این HTML مرجع گزارش قابل‌ویرایش است. PDF قدیمی حذف شده و بازتولید خودکار ندارد؛ در صورت نیاز چاپ محلی مرورگر با اعداد/تاریخ تازه انجام شود.</p><p class="small">شواهد این سند از manifestها، auditهای نهایی، inspection read-only catalog و آخرین بازبینی آزمون آمده است. نوشتن سند parsing/merge/enrichment یا semantic audit کامل را تکرار نکرد. تمام مسیرها repository-relative هستند.</p></footer>
+</main>
+</body>
+</html>

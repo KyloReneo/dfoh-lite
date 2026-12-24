@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfoh-lite"
+version = "0.1.0"
+description = "Reproducible historical BGP new-link candidate datasets"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6", "pydantic>=2,<3", "requests>=2.31", "pyarrow>=17", "duckdb>=1.1", "typer>=0.12", "tzdata>=2024.1", "rich>=13", "psutil>=5.9", "ijson>=3.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "responses>=0.25", "ruff>=0.9", "mypy>=1.13", "types-PyYAML", "types-requests", "networkx>=3.2"]
+bgpkit = ["pybgpkit-parser>=0.6"]
+
+[project.scripts]
+dfoh = "dfoh.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# real_mrt tests are opt-in: they are deselected unless explicitly requested.
+addopts = ["-m", "not real_mrt"]
+markers = [
+  "real_mrt: opt-in tests that decode a real MRT file with the installed BGPKIT parser; deselected by default, run with 'pytest -m real_mrt'",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["dfoh"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

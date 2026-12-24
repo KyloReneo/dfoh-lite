@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Data files
+data/raw/**
+data/interim/**
+data/processed/**
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Experiment outputs
+experiments/results/*
+experiments/plots/*
+!experiments/results/.gitkeep
+!experiments/plots/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Atomic downloads, generated packages, and coverage
+*.part
+*.tmp
+.coverage
+coverage.json
+htmlcov/
+dist/
+build/
+
+# Local generated catalogs and database sidecars; keep results on disk.
+/data/*.duckdb
+/data/*.duckdb.wal
+/data/*.db
+/data/*.db.wal
+
+# Packaging outputs
+*.whl

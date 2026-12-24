@@ -1,0 +1,14 @@
+# Stable cached-RIB-only run. Do not change this file while resuming this run.
+# Invoke parse rib-compact with --max-elements 0; never use the general run command.
+run:
+  run_id: rrc00-2024-04-15-rib-compact-full-v1
+  detection_date: '2024-04-15'
+parser:
+  backend: python
+  batch_rows: 10000
+rib_compact:
+  cleanup_parts_after_success: true
+paths:
+  raw: data/raw
+  interim: data/interim/rib-compact-full
+  processed: data/processed/rib-compact-full

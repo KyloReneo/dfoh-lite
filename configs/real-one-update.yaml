@@ -1,0 +1,20 @@
+# One update interval [00:00, 00:05); run also requires the midnight RIB and CAIDA.
+run:
+  run_id: rrc00-2024-04-15-one-update-v2
+  detection_date: '2024-04-15'
+sources:
+  caida:
+    snapshot_date: '2024-04-01'
+    relationships_file: 20240401.as-rel.txt.bz2
+  ripe_ris:
+    collector: rrc00
+    rib_file: bview.20240415.0000.gz
+    updates_start: '2024-04-15T00:00:00Z'
+    updates_end: '2024-04-15T00:05:00Z'
+    allow_incomplete_coverage: false
+parser:
+  backend: python
+paths:
+  raw: data/raw
+  interim: data/interim/real-one-update
+  processed: data/processed/real-one-update

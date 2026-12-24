@@ -1,0 +1,8 @@
+"""Shared version and ASN policy constants."""
+
+SCHEMA_VERSION = "2.0.0"
+PIPELINE_VERSION = "0.1.0"
+MAX_ASN = 2**32 - 1
+PRIVATE_ASN_RANGES = ((64512, 65534), (4200000000, 4294967294))
+RESERVED_ASNS = frozenset({0, 23456, 65535, MAX_ASN})
+RETRY_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})

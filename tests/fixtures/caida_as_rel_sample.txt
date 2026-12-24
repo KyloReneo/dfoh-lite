@@ -1,0 +1,6 @@
+# Synthetic test fixture only, not a production snapshot
+1|2|-1
+2|4|0
+4|2|0
+100000|200000|-1
+malformed

@@ -1,0 +1,16 @@
+# Six cached updates only, [00:00,00:30); the dedicated runner reuses 00:00.
+run:
+  run_id: rrc00-2024-04-15-real-30m-v1
+  detection_date: '2024-04-15'
+sources:
+  ripe_ris:
+    updates_start: '2024-04-15T00:00:00Z'
+    updates_end: '2024-04-15T00:30:00Z'
+parser:
+  backend: python
+  batch_rows: 10000
+  persist_mrt_records: false
+paths:
+  raw: data/raw
+  interim: data/interim/real-30m-v1
+  processed: data/processed/real-30m-v1

@@ -1,0 +1,11 @@
+# Runtime dependencies; install development tools with: pip install -e ".[dev]"
+pyyaml>=6
+pydantic>=2,<3
+requests>=2.31
+pyarrow>=17
+duckdb>=1.1
+typer>=0.12
+tzdata>=2024.1
+rich>=13
+psutil>=5.9
+ijson>=3.3

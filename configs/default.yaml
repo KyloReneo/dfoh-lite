@@ -1,0 +1,60 @@
+run:
+  run_id: rrc00-2024-04-15-v1
+  detection_date: '2024-04-15'
+  timezone: UTC
+  random_seed: 42
+sources:
+  caida:
+    base_url: https://data.caida.org/datasets/as-relationships/serial-1/
+    snapshot_date: '2024-04-01'
+    relationships_file: 20240401.as-rel.txt.bz2
+    customer_cones_enabled: false
+    customer_cones_file: null
+  ripe_ris:
+    base_url: https://data.ris.ripe.net/rrc00/
+    collector: rrc00
+    month: '2024.04'
+    rib_file: bview.20240415.0000.gz
+    updates_start: '2024-04-15T00:00:00Z'
+    updates_end: '2024-04-16T00:00:00Z'
+    update_interval_minutes: 5
+    allow_incomplete_coverage: false
+download:
+  timeout_seconds: 120
+  retries: 4
+  backoff_seconds: 2
+  chunk_size_bytes: 1048576
+  user_agent: dfoh-lite/0.1
+  skip_existing_valid_files: true
+parser:
+  backend: auto
+  bgpkit_command: bgpkit-parser
+  batch_rows: 100000
+  persist_mrt_records: true
+filters:
+  address_family: ipv4
+  keep_announcements: true
+  keep_withdrawals: true
+  drop_as_sets: true
+  drop_confederations: true
+  drop_loops: true
+  collapse_consecutive_prepends: true
+  drop_private_asns: true
+  drop_reserved_asns: true
+candidate_detection:
+  graph_mode: undirected
+  require_not_in_caida_baseline: true
+  min_observations: 1
+  min_unique_paths: 1
+  min_unique_peers: 1
+  origin_adjacent_only: false
+storage:
+  format: parquet
+  compression: zstd
+  parquet_row_group_size: 100000
+rib_compact:
+  cleanup_parts_after_success: true
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
