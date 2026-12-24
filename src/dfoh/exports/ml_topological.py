@@ -1,7 +1,6 @@
 """Bounded-memory candidate/feature join; never calculate or scale features."""
 
 import csv
-import importlib
 import json
 import math
 import os
@@ -16,7 +15,7 @@ from dfoh.exceptions import PipelineError
 from dfoh.features.dataset import candidate_identifier, validate_feature_dataset
 from dfoh.features.topological import FEATURE_NAMES, validate_candidate_pair
 from dfoh.graph.builder import validate_topology_publication
-from dfoh.ingestion.manifest import read_json, sha256_file, write_json
+from dfoh.ingestion.manifest import publication_lock, read_json, sha256_file, write_json
 from dfoh.preprocessing.schemas import CANDIDATE_PATHS, CANDIDATES, iter_rows, validate_parquet
 
 VERSION = "ml-topological-v1"
@@ -161,15 +160,7 @@ def export_ml_topological(candidates: Path, evidence: Path, features: Path, topo
     validate_parquet(evidence, CANDIDATE_PATHS, config.parser.batch_rows)
     identity = _inputs(candidates, evidence, features, topology, config)
     output_directory.mkdir(parents=True, exist_ok=True)
-    # Both platforms release the nonblocking exclusive lock on file close.
-    with (output_directory / ".export.lock").open("a+b") as lock:
-        if os.name == "nt":
-            msvcrt = importlib.import_module("msvcrt")
-            lock.seek(0)
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            fcntl = importlib.import_module("fcntl")
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with publication_lock(output_directory / ".export.lock"):
         try:
             return _publish(candidates, evidence, features, topology, output_directory, config, identity)
         except sqlite3.IntegrityError as exc:

@@ -15,9 +15,17 @@ from dfoh.features.bidirectionality import evidence_flags, registered_directions
 from dfoh.features.path_patterns import CONE, DEGREE, PathScorer, encode
 from dfoh.features.peering import PEERING, cosine_distance, load_attributes
 from dfoh.features.topological import FEATURE_NAMES, TopologyGraph
-from dfoh.ingestion.manifest import read_json, sha256_file
+from dfoh.ingestion.manifest import publication_lock, read_json, sha256_file
 from scripts.train_aspath_models import train
 from tests.unit.test_ml_topological import published as published
+
+
+def test_publication_lock_excludes_a_second_writer_then_releases(tmp_path):
+    path = tmp_path / ".export.lock"
+    with publication_lock(path), pytest.raises(OSError), publication_lock(path):
+        pytest.fail("A concurrent writer acquired the lock")
+    with publication_lock(path):
+        assert path.is_file()
 
 
 def test_last_six_deltas_padding_and_missing_nodes():
