@@ -1,19 +1,35 @@
 """Atomic JSON manifests and streaming SHA-256 checksums."""
 
 import hashlib
+import importlib
 import json
 import os
 import random
 import tempfile
 import threading
 import time
-from contextlib import suppress
+from collections.abc import Iterator
+from contextlib import contextmanager, suppress
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 _LOCKS: dict[str, threading.RLock] = {}
 _LOCKS_GUARD = threading.Lock()
+
+
+@contextmanager
+def publication_lock(path: Path) -> Iterator[None]:
+    """Take a nonblocking exclusive lock. Closing the handle releases it on either OS."""
+    with path.open("a+b") as lock:
+        if os.name == "nt":
+            msvcrt = importlib.import_module("msvcrt")
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl = importlib.import_module("fcntl")
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
 
 
 def _path_lock(path: Path) -> threading.RLock:

@@ -498,5 +498,32 @@ def export_ml_topological_command(
         raise typer.Exit(1) from exc
 
 
+@app.command("export-ml-full")
+def export_ml_full_command(
+    ml_csv: Annotated[Path, typer.Option("--ml-csv")],
+    evidence: Annotated[Path, typer.Option("--evidence")],
+    topology: Annotated[Path, typer.Option("--topology")],
+    peeringdb: Annotated[Path, typer.Option("--peeringdb")],
+    as_org: Annotated[Path, typer.Option("--as-org")],
+    radb: Annotated[Path, typer.Option("--radb")],
+    cones: Annotated[Path, typer.Option("--cones")],
+    trusted_models: Annotated[Path, typer.Option(
+        "--trusted-models", help="Only use trusted local models. Loading joblib can execute code."
+    )],
+    output_directory: Annotated[Path, typer.Option("--output-directory")],
+    config: ConfigOption = Path("configs/server-2h.yaml"),
+) -> None:
+    """Export 27 numeric features per distinct candidate and observed AS path."""
+    from dfoh.exports.full import export_ml_full
+
+    try:
+        result = export_ml_full(ml_csv, evidence, topology, peeringdb, as_org, radb, cones,
+                                trusted_models, output_directory, load_config(config))
+        typer.echo(json.dumps(result["counts"], indent=2))
+    except Exception as exc:
+        typer.echo(f"{type(exc).__name__}: {exc}", err=True)
+        raise typer.Exit(1) from exc
+
+
 if __name__ == "__main__":
     app()

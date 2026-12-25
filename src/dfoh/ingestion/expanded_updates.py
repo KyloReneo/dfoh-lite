@@ -1,6 +1,5 @@
 """Opt-in immutable update expansion; cached sources only, no legacy rebasing."""
 
-import importlib
 import os
 import shutil
 import tempfile
@@ -16,7 +15,7 @@ from dfoh.config import Config
 from dfoh.constants import PIPELINE_VERSION, SCHEMA_VERSION
 from dfoh.exceptions import PipelineError
 from dfoh.ingestion.downloader import existing_valid
-from dfoh.ingestion.manifest import read_json, sha256_file, write_json
+from dfoh.ingestion.manifest import publication_lock, read_json, sha256_file, write_json
 from dfoh.ingestion.mrt_parser import MRTParser
 from dfoh.ingestion.resume import SourceBatches, parse_sources
 from dfoh.ingestion.ripe_ris import build_ris_file_url, generate_update_filenames
@@ -319,17 +318,6 @@ def _validate_pending(directory: Path, config: Config, marker: dict) -> None:
         raise PipelineError("Interrupted child row accounting mismatch")
 
 
-@contextmanager
-def _lock(path: Path):
-    fcntl = importlib.import_module("fcntl")
-    with path.open("a") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        try:
-            yield
-        finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
-
-
 def _link_dataset(destination: Path, entries: list[dict]) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     parts = []
@@ -364,7 +352,7 @@ def expand_updates(config: Config, parent: Config) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     destination.parent.mkdir(parents=True, exist_ok=True)
     require_disk(work)
-    with _lock(work / ".expand.lock"):
+    with publication_lock(work / ".expand.lock"):
         request = {"version": VERSION, "configuration": config.model_dump(mode="json"),
                    "parent": parent_identity, "sources": sources}
         previous = read_json(work / "request.json")
