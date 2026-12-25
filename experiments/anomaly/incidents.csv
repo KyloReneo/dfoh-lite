@@ -1,0 +1,85 @@
+event,source,scenario,paths,positive_votes,decision,features,model,rule
+KLAYswap,reported,bidi_0,4,0,no_alert,24,IForest,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,24,IForest,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,24,IForest,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,24,IForest,calibrated
+Celer cBridge,reported,observed,1,0,no_alert,24,IForest,calibrated
+Celer cBridge,rrc00,observed,79,0,no_alert,24,IForest,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,24,LOF,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,24,LOF,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,24,LOF,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,24,LOF,calibrated
+Celer cBridge,reported,observed,1,0,no_alert,24,LOF,calibrated
+Celer cBridge,rrc00,observed,79,0,no_alert,24,LOF,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,24,OCSVM,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,24,OCSVM,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,24,OCSVM,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,24,OCSVM,calibrated
+Celer cBridge,reported,observed,1,0,no_alert,24,OCSVM,calibrated
+Celer cBridge,rrc00,observed,79,0,no_alert,24,OCSVM,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,24,AE,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,24,AE,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,24,AE,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,24,AE,calibrated
+Celer cBridge,reported,observed,1,1,alert,24,AE,calibrated
+Celer cBridge,rrc00,observed,79,79,alert,24,AE,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,24,GraphAE,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,24,GraphAE,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,24,GraphAE,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,24,GraphAE,calibrated
+Celer cBridge,reported,observed,1,1,alert,24,GraphAE,calibrated
+Celer cBridge,rrc00,observed,79,79,alert,24,GraphAE,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,24,RF,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,24,RF,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,24,RF,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,24,RF,calibrated
+Celer cBridge,reported,observed,1,1,alert,24,RF,calibrated
+Celer cBridge,rrc00,observed,79,79,alert,24,RF,calibrated
+KLAYswap,reported,bidi_0,4,4,alert,24,RF,fixed
+KLAYswap,reported,bidi_1,4,0,no_alert,24,RF,fixed
+KLAYswap,rrc00,bidi_0,118,118,alert,24,RF,fixed
+KLAYswap,rrc00,bidi_1,118,0,no_alert,24,RF,fixed
+Celer cBridge,reported,observed,1,1,alert,24,RF,fixed
+Celer cBridge,rrc00,observed,79,79,alert,24,RF,fixed
+KLAYswap,reported,bidi_0,4,0,no_alert,27,IForest,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,27,IForest,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,27,IForest,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,27,IForest,calibrated
+Celer cBridge,reported,observed,1,1,alert,27,IForest,calibrated
+Celer cBridge,rrc00,observed,79,79,alert,27,IForest,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,27,LOF,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,27,LOF,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,27,LOF,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,27,LOF,calibrated
+Celer cBridge,reported,observed,1,0,no_alert,27,LOF,calibrated
+Celer cBridge,rrc00,observed,79,0,no_alert,27,LOF,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,27,OCSVM,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,27,OCSVM,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,27,OCSVM,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,27,OCSVM,calibrated
+Celer cBridge,reported,observed,1,1,alert,27,OCSVM,calibrated
+Celer cBridge,rrc00,observed,79,78,alert,27,OCSVM,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,27,AE,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,27,AE,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,27,AE,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,27,AE,calibrated
+Celer cBridge,reported,observed,1,0,no_alert,27,AE,calibrated
+Celer cBridge,rrc00,observed,79,0,no_alert,27,AE,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,27,GraphAE,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,27,GraphAE,calibrated
+KLAYswap,rrc00,bidi_0,118,0,no_alert,27,GraphAE,calibrated
+KLAYswap,rrc00,bidi_1,118,0,no_alert,27,GraphAE,calibrated
+Celer cBridge,reported,observed,1,0,no_alert,27,GraphAE,calibrated
+Celer cBridge,rrc00,observed,79,50,alert,27,GraphAE,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,27,RF,calibrated
+KLAYswap,reported,bidi_1,4,0,no_alert,27,RF,calibrated
+KLAYswap,rrc00,bidi_0,118,2,no_alert,27,RF,calibrated
+KLAYswap,rrc00,bidi_1,118,1,no_alert,27,RF,calibrated
+Celer cBridge,reported,observed,1,1,alert,27,RF,calibrated
+Celer cBridge,rrc00,observed,79,79,alert,27,RF,calibrated
+KLAYswap,reported,bidi_0,4,0,no_alert,27,RF,fixed
+KLAYswap,reported,bidi_1,4,0,no_alert,27,RF,fixed
+KLAYswap,rrc00,bidi_0,118,2,no_alert,27,RF,fixed
+KLAYswap,rrc00,bidi_1,118,1,no_alert,27,RF,fixed
+Celer cBridge,reported,observed,1,1,alert,27,RF,fixed
+Celer cBridge,rrc00,observed,79,79,alert,27,RF,fixed

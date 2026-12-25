@@ -1,5 +1,9 @@
 # dfoh-lite
 
+The [novelty detection comparison](experiments/anomaly/README.md) evaluates
+five detectors and Random Forest on the same 18,000 held-out rows, 647
+observed links and two historical cases, with 24 and 27 features.
+
 The [link vote and incident replay](experiments/link_votes/README.md) applies
 the frozen classifier to 647 observed candidates, audits incomplete rows and
 compares two documented events with archived RRC00 updates.

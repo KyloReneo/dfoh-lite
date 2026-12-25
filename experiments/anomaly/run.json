@@ -1,0 +1,147 @@
+{
+  "inputs": {
+    "endpoints.npz": "7b2335901c6ab83b028d9e466cb98f44f64b96f431fcd155df593ea6777d0018",
+    "dataset.json": "fe8f8cbd8bd92b127f1cba1e3b03692ab3ee0bb5110dfe23f7db924e62c22e69",
+    "main_rf.npz": "49654f5bbd8ff90cdbc80746095722d527abe60734105afca8b5b2d511a4e128",
+    "observed.csv.gz": "03e3313424eb761ed2de19d15241ea96474b9cc64c9e1d5a391df751e5963428",
+    "case_features.csv": "3147a108128550726b0de9ff801986b3a9f25db0e5ca18b9ba6c3a8390794f0a"
+  },
+  "seed": 20240416,
+  "python": "3.11.3",
+  "numpy": "1.26.4",
+  "sklearn": "1.4.2",
+  "scipy": "1.14.1",
+  "models": {
+    "IForest24": {
+      "cut": 0.5722020826746005,
+      "calibration_alerts": 150
+    },
+    "LOF24": {
+      "cut": 1.7247498242820452,
+      "calibration_alerts": 150
+    },
+    "OCSVM24": {
+      "cut": -77.2682494058727,
+      "calibration_alerts": 150
+    },
+    "AE24": {
+      "epochs": 258,
+      "cut": 0.24133005567082616,
+      "calibration_alerts": 150
+    },
+    "GraphAE24": {
+      "epochs": 236,
+      "cut": 0.2263182512796555,
+      "calibration_alerts": 150
+    },
+    "RF24": {
+      "cut": 0.7942784088435992,
+      "calibration_alerts": 150
+    },
+    "IForest27": {
+      "cut": 0.5576450880975315,
+      "calibration_alerts": 150
+    },
+    "LOF27": {
+      "cut": 1.5563305873776612,
+      "calibration_alerts": 150
+    },
+    "OCSVM27": {
+      "cut": -75.47587974106042,
+      "calibration_alerts": 150
+    },
+    "AE27": {
+      "epochs": 263,
+      "cut": 0.25625153986381793,
+      "calibration_alerts": 150
+    },
+    "GraphAE27": {
+      "epochs": 195,
+      "cut": 0.33307071661668286,
+      "calibration_alerts": 150
+    },
+    "RF27": {
+      "cut": 0.5034332995539794,
+      "calibration_alerts": 150
+    }
+  },
+  "columns": {
+    "24": [
+      "degree_centrality_as1",
+      "degree_centrality_as2",
+      "average_neighbor_degree_as1",
+      "average_neighbor_degree_as2",
+      "triangles_as1",
+      "triangles_as2",
+      "clustering_as1",
+      "clustering_as2",
+      "eccentricity_as1",
+      "eccentricity_as2",
+      "harmonic_centrality_as1",
+      "harmonic_centrality_as2",
+      "closeness_centrality_as1",
+      "closeness_centrality_as2",
+      "shortest_path",
+      "jaccard",
+      "adamic_adar",
+      "preferential_attachement",
+      "country_dist",
+      "ixp_dist",
+      "facility_fac_dist",
+      "facility_cities_dist",
+      "facility_country_dist",
+      "bidi"
+    ],
+    "27": [
+      "degree_centrality_as1",
+      "degree_centrality_as2",
+      "average_neighbor_degree_as1",
+      "average_neighbor_degree_as2",
+      "triangles_as1",
+      "triangles_as2",
+      "clustering_as1",
+      "clustering_as2",
+      "eccentricity_as1",
+      "eccentricity_as2",
+      "harmonic_centrality_as1",
+      "harmonic_centrality_as2",
+      "closeness_centrality_as1",
+      "closeness_centrality_as2",
+      "shortest_path",
+      "jaccard",
+      "adamic_adar",
+      "preferential_attachement",
+      "degree",
+      "cone",
+      "cone_degree",
+      "country_dist",
+      "ixp_dist",
+      "facility_fac_dist",
+      "facility_cities_dist",
+      "facility_country_dist",
+      "bidi"
+    ]
+  },
+  "coverage": {
+    "reference": {
+      "rows": 22500,
+      "isolated": 854
+    },
+    "calibration": {
+      "rows": 7500,
+      "isolated": 302
+    },
+    "test": {
+      "rows": 18000,
+      "isolated": 2251
+    },
+    "observed": {
+      "rows": 4593,
+      "isolated": 306
+    },
+    "cases": {
+      "rows": 324,
+      "isolated": 80
+    }
+  }
+}
