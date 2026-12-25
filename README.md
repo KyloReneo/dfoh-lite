@@ -1,5 +1,19 @@
 # dfoh-lite
 
+## Generate a 27-column CSV from a time range
+
+From the repository root with Python 3.11 or 3.12 and internet access, run
+
+```bash
+python run27.py 2024-04-15T00:00:00Z 2024-04-15T02:00:00Z
+```
+
+The launcher creates a private environment, downloads historical data, fits the
+three path models and prints the path to `X_27.csv`. The start is inclusive and
+the end is exclusive. Use five-minute UTC boundaries.
+See [the automated workflow](docs/AUTO27.md) for sources, server requirements,
+quality flags and the difference between links and paths.
+
 For the **27-feature export**, see [the offline walkthrough](docs/FULL_FEATURES.md).
 `dfoh export-ml-full` extends the existing 18 topology values with three path
 scores, five peering distances and one bidirectionality flag per link and path.
